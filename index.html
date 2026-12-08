@@ -27,6 +27,7 @@
             sand: '#e5e0d8',
             ash: '#9ca3af',
             tricoloreGreen: '#1b6b3a',
+            discord: '#5865F2',
           }
         }
       }
@@ -60,12 +61,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.55rem;
-      padding: 0.9rem 1.25rem;
+      gap: 0.5rem;
+      padding: 0.9rem 1.15rem;
       font-family: 'Oswald', sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #9ca3af;
       background: transparent;
@@ -158,22 +159,27 @@
         </div>
       </div>
 
+      <!-- Area Account Discord + Stato DB -->
       <div class="flex items-center gap-2.5">
-        <div id="dbStatusBadge" class="hidden sm:flex items-center gap-2 bg-steel border border-iron px-3 py-1.5 text-left">
+        <div id="dbStatusBadge" class="hidden md:flex items-center gap-2 bg-steel border border-iron px-3 py-1.5 text-left">
           <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
           <div>
             <div id="dbStatusText" class="font-mono text-[10px] text-sand font-bold leading-none">CONNESSIONE DB...</div>
             <div class="font-mono text-[9px] text-ash mt-0.5">FREQ. 144.20 MHz</div>
           </div>
         </div>
-        <button onclick="switchTab('iscrizione', null, true)" class="bg-steel hover:bg-iron border border-iron hover:border-blood text-sand font-condensed font-bold text-xs tracking-wider uppercase px-3 py-2 transition flex items-center gap-1.5 cursor-pointer">
-          <svg class="w-3.5 h-3.5 text-blood" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M7 12h10"/></svg>
-          Targa Speciale 50&euro;
-        </button>
+
+        <!-- Bottone Login Discord / Profilo Connesso -->
+        <div id="discordHeaderArea">
+          <button type="button" onclick="loginWithDiscord()" class="bg-[#5865F2] hover:bg-[#4752C4] text-white font-condensed font-bold text-xs tracking-wider uppercase px-3.5 py-2 transition flex items-center gap-2 cursor-pointer shadow-md">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+            <span>Accedi con Discord</span>
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- BARRA DI NAVIGAZIONE A TAB -->
+    <!-- BARRA DI NAVIGAZIONE A 6 TAB -->
     <nav class="border-t border-iron bg-[#141618]" aria-label="Navigazione principale">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 flex overflow-x-auto no-scrollbar">
         <button type="button" class="tab-btn active" data-tab="home" onclick="switchTab('home')">
@@ -184,7 +190,13 @@
         <button type="button" class="tab-btn" data-tab="gare" onclick="switchTab('gare')">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
           <span>Gare &amp; Tracciati</span>
-          <span class="tab-badge">4</span>
+          <span id="racesTabCount" class="tab-badge">0</span>
+        </button>
+
+        <button type="button" class="tab-btn" data-tab="foto" onclick="switchTab('foto')">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Galleria Foto</span>
+          <span id="photosTabCount" class="tab-badge">0</span>
         </button>
 
         <button type="button" class="tab-btn" data-tab="regole" onclick="switchTab('regole')">
@@ -195,7 +207,7 @@
 
         <button type="button" class="tab-btn" data-tab="classifica" onclick="switchTab('classifica')">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <span>Piloti &amp; Classifica</span>
+          <span>Piloti &amp; Griglia</span>
           <span id="pilotiTabCount" class="tab-badge">0</span>
         </button>
 
@@ -207,7 +219,7 @@
     </nav>
   </header>
 
-  <!-- CONTENUTO PRINCIPALE (5 SCHEDE SEPARATE) -->
+  <!-- CONTENUTO PRINCIPALE -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
 
     <!-- ==========================================
@@ -225,7 +237,7 @@
           <div class="lg:col-span-7">
             <div class="inline-flex items-center gap-2 bg-blood/15 border border-blood/40 px-3 py-1 mb-4">
               <span class="w-2 h-2 rounded-full bg-blood animate-ping"></span>
-              <span class="font-mono text-xs font-bold tracking-widest text-blood uppercase">Circuito Clandestino Capitale &bull; Live</span>
+              <span class="font-mono text-xs font-bold tracking-widest text-blood uppercase">Circuito Clandestino Capitale &bull; Anti-Troll Attivo</span>
             </div>
 
             <h1 class="font-display text-5xl sm:text-6xl text-sand tracking-wide leading-[0.95] mb-4">
@@ -234,7 +246,7 @@
             </h1>
 
             <p class="font-sans text-lg text-ash leading-relaxed mb-6 max-w-xl">
-              Benvenuto nel portale ufficiale della <strong class="text-sand">Mexicano Organizzazione</strong>. Registra il tuo profilo pilota nel database pubblico, iscriviti alle corse clandestine e ritira le tue targhe speciali prima che scatti il blocco stradale.
+              Benvenuto nel portale ufficiale della <strong class="text-sand">Mexicano Organizzazione</strong>. Autenticati tramite il bot Discord ufficiale per registrare il tuo unico profilo pilota, prenotare un posto in griglia prima che finiscano e ritirare le targhe speciali.
             </p>
 
             <div class="flex flex-wrap gap-3">
@@ -245,8 +257,8 @@
               <button onclick="switchTab('gare')" class="bg-steel hover:bg-iron border border-iron text-sand font-condensed font-bold tracking-wider uppercase px-5 py-3 text-sm transition cursor-pointer">
                 Vedi Gare di Stasera
               </button>
-              <button onclick="switchTab('regole')" class="bg-transparent hover:bg-steel border border-iron text-ash hover:text-sand font-condensed font-bold tracking-wider uppercase px-5 py-3 text-sm transition cursor-pointer">
-                Regolamento Ufficiale
+              <button onclick="switchTab('foto')" class="bg-transparent hover:bg-steel border border-iron text-ash hover:text-sand font-condensed font-bold tracking-wider uppercase px-5 py-3 text-sm transition cursor-pointer">
+                Galleria Foto
               </button>
             </div>
           </div>
@@ -256,7 +268,7 @@
             <div class="flex items-center justify-between border-b border-iron pb-3 mb-4">
               <span class="font-condensed font-bold text-sm tracking-widest uppercase text-blood flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                Ultime Iscrizioni Live (Pubbliche)
+                Ultime Iscrizioni Live
               </span>
               <span id="liveEntriesBadge" class="font-mono text-xs text-sand bg-steel px-2 py-0.5 border border-iron">0 ISCRITTI</span>
             </div>
@@ -268,8 +280,8 @@
             </div>
 
             <div class="mt-4 pt-3 border-t border-iron flex justify-between items-center text-xs font-mono text-ash">
-              <span>Notifiche Discord: <strong class="text-emerald-400">ATTIVE</strong></span>
-              <button onclick="switchTab('classifica')" class="text-blood hover:underline uppercase cursor-pointer">Vedi Tutti &rarr;</button>
+              <span>Verifica Discord: <strong class="text-[#5865F2]">OBBLIGATORIA</strong></span>
+              <button onclick="switchTab('classifica')" class="text-blood hover:underline uppercase cursor-pointer">Vedi Griglia &rarr;</button>
             </div>
           </div>
         </div>
@@ -277,6 +289,11 @@
 
       <!-- 3 Card Informative Rapide -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
+        <div class="grunge-panel p-5 border-l-4 border-l-[#5865F2]">
+          <div class="font-mono text-[11px] text-[#5865F2] uppercase tracking-widest mb-1">Sicurezza Anti-Troll</div>
+          <h3 class="font-condensed text-xl font-bold uppercase text-sand mb-1.5">Accesso Discord &amp; 1 Profilo</h3>
+          <p class="text-sm text-ash">Ogni utente Discord pu&ograve; creare una sola scheda pilota verificata e prenotare solo i posti effettivamente disponibili.</p>
+        </div>
         <div class="grunge-panel p-5 border-l-4 border-l-blood">
           <div class="font-mono text-[11px] text-blood uppercase tracking-widest mb-1">Punto 04 Regolamento</div>
           <h3 class="font-condensed text-xl font-bold uppercase text-sand mb-1.5">Targhe Speciali a 50&euro;</h3>
@@ -287,16 +304,11 @@
           <h3 class="font-condensed text-xl font-bold uppercase text-sand mb-1.5">Casco Obbligatorio</h3>
           <p class="text-sm text-ash">Nessun pilota parte a volto scoperto. Il casco &egrave; obbligatorio per sicurezza e anonimato contro le telecamere.</p>
         </div>
-        <div class="grunge-panel p-5 border-l-4 border-l-tricoloreGreen">
-          <div class="font-mono text-[11px] text-emerald-400 uppercase tracking-widest mb-1">Database Condiviso</div>
-          <h3 class="font-condensed text-xl font-bold uppercase text-sand mb-1.5">Griglia Pubblica &amp; Discord</h3>
-          <p class="text-sm text-ash">Ogni pilota registrato &egrave; visibile a tutti i membri del circuito e ogni iscrizione invia i dati alla centrale Discord.</p>
-        </div>
       </div>
     </section>
 
     <!-- ==========================================
-         TAB 2: GARE & TRACCIATI
+         TAB 2: GARE & TRACCIATI (DINAMICO DA DB)
          ========================================== -->
     <section id="tab-gare" class="tab-panel">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-iron pb-4 mb-6 gap-2">
@@ -305,151 +317,36 @@
           <h2 class="font-display text-4xl sm:text-5xl text-sand tracking-wide">GARE &amp; TRACCIATI ATTIVI</h2>
         </div>
         <div class="font-mono text-xs text-ash bg-steel border border-iron px-3 py-1.5">
-          Targhe da rimuovere 15 min prima dello start
+          Iscrizioni a numero chiuso &bull; Aggiornate in tempo reale
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Gara 1 -->
-        <div class="grunge-panel p-6 flex flex-col justify-between border-t-2 border-t-blood">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="bg-blood/20 text-blood border border-blood/40 font-mono text-[11px] font-bold px-2.5 py-0.5 uppercase">Allerta Polizia: Alta</span>
-              <span class="font-mono text-xs text-ash">ORE 23:30 &bull; EUR</span>
-            </div>
-            <h3 class="font-display text-3xl text-sand tracking-wide mb-1">Circuito EUR - Obelisco</h3>
-            <p class="font-mono text-xs text-blood mb-3">CLASSE: SUPER &amp; SPORTIVE // 3 GIRI</p>
-            <p class="text-sm text-ash leading-relaxed mb-5">
-              Viali larghi ad altissima velocit&agrave; tra il Palazzo della Civilt&agrave; Italiana e il Laghetto dell'EUR. Staccate violente alle rotatorie e rettilinei dove conta solo il motore.
-            </p>
-          </div>
-          <div>
-            <div class="grid grid-cols-3 gap-2 bg-asphalt border border-iron p-3 mb-4 text-center font-mono">
-              <div>
-                <div class="text-[10px] text-ash">QUOTA</div>
-                <div class="text-sm text-sand font-bold">2.500&euro;</div>
-              </div>
-              <div class="border-x border-iron">
-                <div class="text-[10px] text-ash">MONTEPREMI</div>
-                <div class="text-sm text-emerald-400 font-bold">25.000&euro;</div>
-              </div>
-              <div>
-                <div class="text-[10px] text-ash">POSTI</div>
-                <div id="slots-Circuito EUR - Obelisco" class="text-sm text-sand font-bold">0 / 12</div>
-              </div>
-            </div>
-            <button onclick="switchTab('iscrizione', 'Circuito EUR - Obelisco')" class="w-full bg-steel hover:bg-blood border border-iron hover:border-blood text-sand hover:text-white font-condensed font-bold uppercase tracking-wider py-2.5 text-sm transition cursor-pointer">
-              Iscriviti a questa gara &rarr;
-            </button>
-          </div>
-        </div>
-
-        <!-- Gara 2 -->
-        <div class="grunge-panel p-6 flex flex-col justify-between border-t-2 border-t-amber-600">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="bg-amber-500/15 text-amber-400 border border-amber-500/40 font-mono text-[11px] font-bold px-2.5 py-0.5 uppercase">Allerta Polizia: Media</span>
-              <span class="font-mono text-xs text-ash">ORE 00:45 &bull; TANGENZIALE</span>
-            </div>
-            <h3 class="font-display text-3xl text-sand tracking-wide mb-1">Tangenziale Est Notturna</h3>
-            <p class="font-mono text-xs text-amber-400 mb-3">CLASSE: TUNER &amp; JDM // SPRINT DA PUNTO A PUNTO</p>
-            <p class="text-sm text-ash leading-relaxed mb-5">
-              Corsa lanciata sull'anello sopraelevato con traffico civile imprevedibile, svincoli stretti e gallerie dove il rombo degli scarichi attira le pattuglie della Stradale.
-            </p>
-          </div>
-          <div>
-            <div class="grid grid-cols-3 gap-2 bg-asphalt border border-iron p-3 mb-4 text-center font-mono">
-              <div>
-                <div class="text-[10px] text-ash">QUOTA</div>
-                <div class="text-sm text-sand font-bold">1.500&euro;</div>
-              </div>
-              <div class="border-x border-iron">
-                <div class="text-[10px] text-ash">MONTEPREMI</div>
-                <div class="text-sm text-emerald-400 font-bold">15.000&euro;</div>
-              </div>
-              <div>
-                <div class="text-[10px] text-ash">POSTI</div>
-                <div id="slots-Tangenziale Est Notturna" class="text-sm text-sand font-bold">0 / 10</div>
-              </div>
-            </div>
-            <button onclick="switchTab('iscrizione', 'Tangenziale Est Notturna')" class="w-full bg-steel hover:bg-blood border border-iron hover:border-blood text-sand hover:text-white font-condensed font-bold uppercase tracking-wider py-2.5 text-sm transition cursor-pointer">
-              Iscriviti a questa gara &rarr;
-            </button>
-          </div>
-        </div>
-
-        <!-- Gara 3 -->
-        <div class="grunge-panel p-6 flex flex-col justify-between border-t-2 border-t-emerald-600">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 font-mono text-[11px] font-bold px-2.5 py-0.5 uppercase">Allerta Polizia: Bassa</span>
-              <span class="font-mono text-xs text-ash">ORE 01:30 &bull; ROMA NORD</span>
-            </div>
-            <h3 class="font-display text-3xl text-sand tracking-wide mb-1">Tornanti di Monte Mario</h3>
-            <p class="font-mono text-xs text-emerald-400 mb-3">CLASSE: TOUGE &amp; DRIFT // DISCESA TECNICA</p>
-            <p class="text-sm text-ash leading-relaxed mb-5">
-              Tornanti ciechi immersi nel buio sopra Roma. Qui non vince chi ha pi&ugrave; cavalli, ma chi controlla il sovrasterzo senza toccare i guardrail e senza speronare l'avversario.
-            </p>
-          </div>
-          <div>
-            <div class="grid grid-cols-3 gap-2 bg-asphalt border border-iron p-3 mb-4 text-center font-mono">
-              <div>
-                <div class="text-[10px] text-ash">QUOTA</div>
-                <div class="text-sm text-sand font-bold">1.000&euro;</div>
-              </div>
-              <div class="border-x border-iron">
-                <div class="text-[10px] text-ash">MONTEPREMI</div>
-                <div class="text-sm text-emerald-400 font-bold">10.000&euro;</div>
-              </div>
-              <div>
-                <div class="text-[10px] text-ash">POSTI</div>
-                <div id="slots-Tornanti di Monte Mario" class="text-sm text-sand font-bold">0 / 8</div>
-              </div>
-            </div>
-            <button onclick="switchTab('iscrizione', 'Tornanti di Monte Mario')" class="w-full bg-steel hover:bg-blood border border-iron hover:border-blood text-sand hover:text-white font-condensed font-bold uppercase tracking-wider py-2.5 text-sm transition cursor-pointer">
-              Iscriviti a questa gara &rarr;
-            </button>
-          </div>
-        </div>
-
-        <!-- Gara 4 -->
-        <div class="grunge-panel p-6 flex flex-col justify-between border-t-2 border-t-blood">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="bg-blood/20 text-blood border border-blood/40 font-mono text-[11px] font-bold px-2.5 py-0.5 uppercase">Allerta Polizia: Critica</span>
-              <span class="font-mono text-xs text-ash">ORE 02:30 &bull; TIBURTINA</span>
-            </div>
-            <h3 class="font-display text-3xl text-sand tracking-wide mb-1">Zona Industriale Tiburtina</h3>
-            <p class="font-mono text-xs text-blood mb-3">CLASSE: MUSCLE &amp; LIBERA // GARA CLANDESTINA</p>
-            <p class="text-sm text-ash leading-relaxed mb-5">
-              Capannoni abbandonati, curve a gomito tra i container e scommesse alte a bordo pista. Accesso consentito solo con targa speciale del Mexicano montata.
-            </p>
-          </div>
-          <div>
-            <div class="grid grid-cols-3 gap-2 bg-asphalt border border-iron p-3 mb-4 text-center font-mono">
-              <div>
-                <div class="text-[10px] text-ash">QUOTA</div>
-                <div class="text-sm text-sand font-bold">3.000&euro;</div>
-              </div>
-              <div class="border-x border-iron">
-                <div class="text-[10px] text-ash">MONTEPREMI</div>
-                <div class="text-sm text-emerald-400 font-bold">30.000&euro;</div>
-              </div>
-              <div>
-                <div class="text-[10px] text-ash">POSTI</div>
-                <div id="slots-Zona Industriale Tiburtina" class="text-sm text-sand font-bold">0 / 10</div>
-              </div>
-            </div>
-            <button onclick="switchTab('iscrizione', 'Zona Industriale Tiburtina')" class="w-full bg-steel hover:bg-blood border border-iron hover:border-blood text-sand hover:text-white font-condensed font-bold uppercase tracking-wider py-2.5 text-sm transition cursor-pointer">
-              Iscriviti a questa gara &rarr;
-            </button>
-          </div>
-        </div>
+      <div id="racesGridContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Le gare vengono renderizzate dinamicamente qui -->
       </div>
     </section>
 
     <!-- ==========================================
-         TAB 3: REGOLAMENTO UFFICIALE (5 PUNTI)
+         TAB 3: GALLERIA FOTO
+         ========================================== -->
+    <section id="tab-foto" class="tab-panel">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-iron pb-4 mb-6 gap-2">
+        <div>
+          <div class="font-mono text-xs text-blood tracking-widest uppercase">Archivio Fotografico Clandestino</div>
+          <h2 class="font-display text-4xl sm:text-5xl text-sand tracking-wide">GALLERIA FOTO DELLE GARE</h2>
+        </div>
+        <div class="font-mono text-xs text-ash bg-steel border border-iron px-3 py-1.5">
+          Scatti rubati sulle strade di Roma
+        </div>
+      </div>
+
+      <div id="photosGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Le foto aggiunte dagli admin compaiono qui -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 4: REGOLAMENTO UFFICIALE (5 PUNTI)
          ========================================== -->
     <section id="tab-regole" class="tab-panel">
       <div class="grunge-panel p-6 sm:p-10 relative">
@@ -460,7 +357,6 @@
         </div>
 
         <div class="space-y-5 max-w-4xl mx-auto">
-          <!-- Regola 1 -->
           <div class="bg-asphalt border border-iron p-5 flex items-start gap-4">
             <span class="font-display text-4xl text-blood leading-none shrink-0">1.</span>
             <div>
@@ -471,7 +367,6 @@
             </div>
           </div>
 
-          <!-- Regola 2 -->
           <div class="bg-asphalt border border-iron p-5 flex items-start gap-4">
             <span class="font-display text-4xl text-blood leading-none shrink-0">2.</span>
             <div>
@@ -482,7 +377,6 @@
             </div>
           </div>
 
-          <!-- Regola 3 -->
           <div class="bg-asphalt border border-iron p-5 flex items-start gap-4">
             <span class="font-display text-4xl text-blood leading-none shrink-0">3.</span>
             <div>
@@ -493,7 +387,6 @@
             </div>
           </div>
 
-          <!-- Regola 4 -->
           <div class="bg-asphalt border border-blood/60 p-5 flex items-start gap-4">
             <span class="font-display text-4xl text-blood leading-none shrink-0">4.</span>
             <div class="flex-1">
@@ -510,7 +403,6 @@
             </div>
           </div>
 
-          <!-- Regola 5 -->
           <div class="bg-asphalt border border-iron p-5 flex items-start gap-4">
             <span class="font-display text-4xl text-blood leading-none shrink-0">5.</span>
             <div>
@@ -525,12 +417,12 @@
     </section>
 
     <!-- ==========================================
-         TAB 4: PILOTI & CLASSIFICA (PUBBLICA)
+         TAB 5: PILOTI & GRIGLIA (PUBBLICA)
          ========================================== -->
     <section id="tab-classifica" class="tab-panel">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-iron pb-4 mb-6 gap-3">
         <div>
-          <div class="font-mono text-xs text-blood tracking-widest uppercase">Schedario Pubblico &bull; Database Live</div>
+          <div class="font-mono text-xs text-blood tracking-widest uppercase">Schedario Pubblico Verificato &bull; Database Live</div>
           <h2 class="font-display text-4xl sm:text-5xl text-sand tracking-wide">PILOTI REGISTRATI &amp; GRIGLIA</h2>
         </div>
         <button onclick="switchTab('iscrizione')" class="bg-blood hover:bg-red-700 text-white font-condensed font-bold uppercase tracking-wider px-4 py-2 text-xs transition cursor-pointer self-start sm:self-auto">
@@ -541,7 +433,7 @@
       <!-- Tabella Piloti Registrati al Sito -->
       <div class="grunge-panel overflow-hidden mb-8">
         <div class="bg-[#141618] px-5 py-3 border-b border-iron flex items-center justify-between">
-          <span class="font-condensed font-bold uppercase tracking-wider text-sm text-sand">Piloti Iscritti al Portale (Visibili a Tutti)</span>
+          <span class="font-condensed font-bold uppercase tracking-wider text-sm text-sand">Piloti Iscritti al Portale (Max 1 Profilo per Account Discord)</span>
           <span id="totalPilotsLabel" class="font-mono text-xs text-blood font-bold">0 PILOTI</span>
         </div>
         <div class="overflow-x-auto">
@@ -550,16 +442,15 @@
               <tr class="border-b border-iron bg-asphalt/70 font-mono text-[11px] text-ash uppercase">
                 <th class="py-3 px-4">#</th>
                 <th class="py-3 px-4">Nickname IC</th>
-                <th class="py-3 px-4">Tag Discord</th>
+                <th class="py-3 px-4">Account Discord Verificato</th>
                 <th class="py-3 px-4">Auto Principale</th>
-                <th class="py-3 px-4">Crew / Zona Roma</th>
                 <th class="py-3 px-4 text-right">Stato</th>
               </tr>
             </thead>
             <tbody id="pilotsTableBody" class="divide-y divide-iron/60 text-sm">
               <tr>
-                <td colspan="6" class="py-8 text-center font-mono text-xs text-ash">
-                  Nessun pilota ancora registrato o caricamento dal database...
+                <td colspan="5" class="py-8 text-center font-mono text-xs text-ash">
+                  Caricamento piloti dal database...
                 </td>
               </tr>
             </tbody>
@@ -577,8 +468,8 @@
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="border-b border-iron bg-asphalt/70 font-mono text-[11px] text-ash uppercase">
-                <th class="py-3 px-4">Codice Pass</th>
                 <th class="py-3 px-4">Pilota</th>
+                <th class="py-3 px-4">Discord Verificato</th>
                 <th class="py-3 px-4">Gara Selezionata</th>
                 <th class="py-3 px-4">Veicolo</th>
                 <th class="py-3 px-4">Targa 50&euro;</th>
@@ -588,7 +479,7 @@
             <tbody id="entriesTableBody" class="divide-y divide-iron/60 text-sm">
               <tr>
                 <td colspan="6" class="py-8 text-center font-mono text-xs text-ash">
-                  Nessuna iscrizione alle gare ancora presente.
+                  Nessuna iscrizione alle gare ancora registrata.
                 </td>
               </tr>
             </tbody>
@@ -598,16 +489,33 @@
     </section>
 
     <!-- ==========================================
-         TAB 5: ISCRIZIONE & TARGHE (FIREBASE + DISCORD)
+         TAB 6: ISCRIZIONE & TARGHE (BLOCCATO SENZA DISCORD)
          ========================================== -->
     <section id="tab-iscrizione" class="tab-panel">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Colonna Sinistra: Modulo Iscrizione Gara (Invia a Firebase + Webhook Discord) -->
+
+      <!-- Banner Blocco Login Discord -->
+      <div id="discordGateBanner" class="grunge-panel p-8 text-center border-2 border-[#5865F2]/60 mb-6">
+        <div class="w-14 h-14 rounded-full bg-[#5865F2]/20 border border-[#5865F2] text-[#5865F2] flex items-center justify-center mx-auto mb-4">
+          <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+        </div>
+        <h2 class="font-display text-4xl text-sand tracking-wide mb-2">AUTENTICAZIONE DISCORD RICHIESTA</h2>
+        <p class="text-sm text-ash max-w-lg mx-auto mb-5">
+          Per evitare account falsi o troll, devi collegare il tuo account Discord ufficiale prima di registrare il tuo profilo pilota o prenotare un posto in gara.
+        </p>
+        <button type="button" onclick="loginWithDiscord()" class="bg-[#5865F2] hover:bg-[#4752C4] text-white font-condensed font-bold uppercase tracking-wider px-6 py-3 text-sm transition inline-flex items-center gap-2 cursor-pointer shadow-lg">
+          <span>Accedi ora con Discord</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+
+      <!-- Contenitore Moduli (Sbloccato dopo login Discord) -->
+      <div id="unlockedFormsContainer" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Colonna Sinistra: Modulo Iscrizione Gara -->
         <div class="lg:col-span-7 grunge-panel p-6 sm:p-8 border-t-2 border-t-blood">
           <div class="mb-6 border-b border-iron pb-4">
             <div class="font-mono text-xs text-blood uppercase tracking-widest mb-1">Invio Diretto Centrale Discord &amp; Database</div>
             <h2 class="font-display text-3xl sm:text-4xl text-sand tracking-wide">ISCRIVITI A UNA GARA</h2>
-            <p class="text-sm text-ash mt-1">Compila i dati: la tua iscrizione apparir&agrave; subito nella griglia pubblica e verr&agrave; trasmessa al webhook Discord dell'organizzazione.</p>
+            <p class="text-sm text-ash mt-1">Prenota il tuo posto in griglia prima che i posti disponibili vadano esauriti.</p>
           </div>
 
           <form id="raceSignupForm" class="space-y-4">
@@ -617,8 +525,8 @@
                 <input type="text" id="racePilotName" required placeholder="Es. Marco 'Il Nero'" class="w-full bg-asphalt border border-iron focus:border-blood px-3.5 py-2.5 text-sm text-sand outline-none" />
               </div>
               <div>
-                <label class="block font-mono text-xs text-ash uppercase mb-1.5">Tag Discord *</label>
-                <input type="text" id="raceDiscordTag" required placeholder="Es. marco_rm#0001" class="w-full bg-asphalt border border-iron focus:border-blood px-3.5 py-2.5 text-sm text-sand outline-none" />
+                <label class="block font-mono text-xs text-ash uppercase mb-1.5">Account Discord Verificato</label>
+                <input type="text" id="raceDiscordTag" readonly class="w-full bg-[#111214] border border-[#5865F2]/50 px-3.5 py-2.5 text-sm text-[#8ea1e1] font-mono outline-none cursor-not-allowed" />
               </div>
             </div>
 
@@ -626,10 +534,7 @@
               <div>
                 <label class="block font-mono text-xs text-ash uppercase mb-1.5">Seleziona Gara *</label>
                 <select id="raceSelect" required class="w-full bg-asphalt border border-iron focus:border-blood px-3.5 py-2.5 text-sm text-sand outline-none">
-                  <option value="Circuito EUR - Obelisco">Circuito EUR - Obelisco (23:30)</option>
-                  <option value="Tangenziale Est Notturna">Tangenziale Est Notturna (00:45)</option>
-                  <option value="Tornanti di Monte Mario">Tornanti di Monte Mario (01:30)</option>
-                  <option value="Zona Industriale Tiburtina">Zona Industriale Tiburtina (02:30)</option>
+                  <!-- Popolato dinamicamente dalle gare attive -->
                 </select>
               </div>
               <div>
@@ -662,37 +567,41 @@
             </button>
           </form>
 
-          <!-- Pass Generato dopo Invio -->
-          <div id="generatedPassBox" class="hidden mt-6 bg-asphalt border-2 border-emerald-600/70 p-5">
-            <div class="flex items-center justify-between border-b border-iron pb-2 mb-3">
-              <span class="font-mono text-xs text-emerald-400 font-bold uppercase">&check; Iscrizione Registrata &amp; Inviata a Discord</span>
-              <span id="passCodeDisplay" class="font-mono text-sm font-bold text-sand bg-steel px-2 py-0.5 border border-iron">RM-0000</span>
-            </div>
-            <p id="passSummaryText" class="text-xs font-mono text-ash leading-relaxed mb-3"></p>
-            <button type="button" onclick="copyPassCode()" class="bg-steel hover:bg-iron border border-iron text-sand font-mono text-xs px-3 py-1.5 uppercase cursor-pointer">
-              Copia Codice Pass per RP
-            </button>
+          <!-- Conferma Invio (Senza Codice Pass) -->
+          <div id="raceSuccessBox" class="hidden mt-6 bg-asphalt border-2 border-emerald-600/70 p-4">
+            <div class="font-mono text-xs text-emerald-400 font-bold uppercase mb-1">&check; Iscrizione Confermata &amp; Inviata alla Centrale Discord</div>
+            <p id="raceSuccessSummary" class="text-xs font-mono text-ash leading-relaxed"></p>
           </div>
         </div>
 
-        <!-- Colonna Destra: Registrazione Profilo Pilota nel Database Pubblico -->
+        <!-- Colonna Destra: Registrazione Profilo Pilota (MAX 1 VOLTA PER ACCOUNT) -->
         <div class="lg:col-span-5 grunge-panel p-6 sm:p-8 border-t-2 border-t-tricoloreGreen flex flex-col justify-between">
           <div>
             <div class="mb-6 border-b border-iron pb-4">
-              <div class="font-mono text-xs text-emerald-400 uppercase tracking-widest mb-1">Schedario Permanente</div>
+              <div class="font-mono text-xs text-emerald-400 uppercase tracking-widest mb-1">Schedario Permanente &bull; Limite 1 Account</div>
               <h2 class="font-display text-3xl text-sand tracking-wide">REGISTRA PROFILO PILOTA</h2>
-              <p class="text-sm text-ash mt-1">Iscriviti al sito per comparire nello schedario pubblico dei piloti di Roma visibile a tutti.</p>
+              <p class="text-sm text-ash mt-1">Puoi registrare il tuo profilo pilota una sola volta per account Discord.</p>
             </div>
 
+            <!-- Avviso se l'utente ha già registrato il suo profilo -->
+            <div id="alreadyRegisteredBox" class="hidden bg-asphalt border border-emerald-600/60 p-5">
+              <div class="font-mono text-xs text-emerald-400 font-bold uppercase mb-2">&check; Profilo Pilota Gi&agrave; Registrato</div>
+              <p class="text-xs text-ash leading-relaxed mb-3">
+                Hai gi&agrave; utilizzato la tua unica registrazione pilota con questo account Discord. I tuoi dati sono visibili nella scheda <strong class="text-sand">Piloti &amp; Griglia</strong>.
+              </p>
+              <div id="existingPilotDetails" class="bg-steel border border-iron p-3 font-mono text-xs text-sand space-y-1"></div>
+            </div>
+
+            <!-- Form Registrazione Pilota (Senza Crew/Quartiere) -->
             <form id="pilotRegisterForm" class="space-y-4">
               <div>
-                <label class="block font-mono text-xs text-ash uppercase mb-1.5">Nome / Nickname Pilota *</label>
+                <label class="block font-mono text-xs text-ash uppercase mb-1.5">Nome / Nickname Pilota (IC) *</label>
                 <input type="text" id="regPilotName" required placeholder="Es. Lorenzo 'Vipera'" class="w-full bg-asphalt border border-iron focus:border-emerald-500 px-3.5 py-2.5 text-sm text-sand outline-none" />
               </div>
 
               <div>
-                <label class="block font-mono text-xs text-ash uppercase mb-1.5">Discord ID / Username *</label>
-                <input type="text" id="regPilotDiscord" required placeholder="Es. vipera_roma" class="w-full bg-asphalt border border-iron focus:border-emerald-500 px-3.5 py-2.5 text-sm text-sand outline-none" />
+                <label class="block font-mono text-xs text-ash uppercase mb-1.5">Discord Verificato</label>
+                <input type="text" id="regPilotDiscord" readonly class="w-full bg-[#111214] border border-[#5865F2]/50 px-3.5 py-2.5 text-sm text-[#8ea1e1] font-mono outline-none cursor-not-allowed" />
               </div>
 
               <div>
@@ -700,23 +609,15 @@
                 <input type="text" id="regPilotCar" required placeholder="Es. Itali GTO / Comet S2" class="w-full bg-asphalt border border-iron focus:border-emerald-500 px-3.5 py-2.5 text-sm text-sand outline-none" />
               </div>
 
-              <div>
-                <label class="block font-mono text-xs text-ash uppercase mb-1.5">Crew o Quartiere di Roma</label>
-                <input type="text" id="regPilotCrew" placeholder="Es. Ostia Crew / Solitario" class="w-full bg-asphalt border border-iron focus:border-emerald-500 px-3.5 py-2.5 text-sm text-sand outline-none" />
-              </div>
-
               <button type="submit" id="pilotSubmitBtn" class="w-full bg-tricoloreGreen hover:bg-emerald-700 text-white font-condensed font-bold uppercase tracking-wider py-3 text-sm transition cursor-pointer">
-                Salva Profilo nello Schedario Pubblico
+                Salva Profilo Pilota (1 Volta)
               </button>
             </form>
-
-            <div id="pilotRegSuccess" class="hidden mt-4 bg-emerald-950/60 border border-emerald-600 p-3 text-xs font-mono text-emerald-300">
-              &check; Profilo salvato nel database! Ora tutti possono vederti nella scheda Piloti &amp; Classifica.
-            </div>
           </div>
 
           <div class="mt-6 pt-4 border-t border-iron text-xs font-mono text-ash">
-            Tutti i profili salvati vengono sincronizzati istantaneamente con il database cloud del circuito.
+            Account collegato: <span id="footerDiscordUser" class="text-sand font-bold">-</span>
+            <button type="button" onclick="logoutDiscord()" class="ml-2 text-blood hover:underline uppercase cursor-pointer">[Esci]</button>
           </div>
         </div>
       </div>
@@ -724,7 +625,85 @@
 
   </main>
 
-  <!-- SCANNER RADIO POLIZIA / CARABINIERI IN BASSO -->
+  <!-- ==========================================
+       MODALE PANNELLO ADMIN (CTRL + SHIFT + A)
+       ========================================== -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="grunge-panel w-full max-w-4xl border-2 border-blood p-6 sm:p-8 my-8 relative">
+      <div class="flex items-center justify-between border-b border-iron pb-4 mb-6">
+        <div>
+          <span class="font-mono text-[10px] bg-blood text-white px-2 py-0.5 uppercase font-bold">Area Riservata Organizzazione</span>
+          <h2 class="font-display text-3xl sm:text-4xl text-sand tracking-wide mt-1">PANNELLO ADMIN MEXICANO</h2>
+        </div>
+        <button type="button" onclick="closeAdminModal()" class="bg-steel hover:bg-iron border border-iron text-sand px-3 py-1.5 font-mono text-xs uppercase cursor-pointer">
+          Chiudi [ESC]
+        </button>
+      </div>
+
+      <!-- Step 1: Login Password Admin -->
+      <div id="adminAuthStep" class="max-w-md mx-auto py-6">
+        <label class="block font-mono text-xs text-ash uppercase mb-2">Inserisci Codice Accesso Organizzatore</label>
+        <div class="flex gap-2">
+          <input type="password" id="adminPasswordInput" placeholder="Password Admin..." class="flex-1 bg-asphalt border border-iron focus:border-blood px-3.5 py-2.5 text-sm text-sand outline-none" />
+          <button type="button" onclick="verifyAdminPassword()" class="bg-blood hover:bg-red-700 text-white font-condensed font-bold uppercase px-5 py-2.5 text-sm cursor-pointer">
+            Entra
+          </button>
+        </div>
+        <p id="adminAuthError" class="hidden text-xs font-mono text-blood mt-2">Codice errato. Accesso negato.</p>
+      </div>
+
+      <!-- Step 2: Controlli Admin (Gare + Foto) -->
+      <div id="adminControlsStep" class="hidden space-y-8">
+        <!-- Sezione A: Gestione Gare (Aggiungi / Modifica / Elimina) -->
+        <div>
+          <h3 class="font-condensed text-2xl font-bold uppercase text-blood border-b border-iron pb-2 mb-4">1. Gestione Gare (Crea / Modifica Prezzi, Orari, Posti)</h3>
+
+          <!-- Form Aggiungi Nuova Gara -->
+          <form id="adminAddRaceForm" class="bg-asphalt border border-iron p-4 mb-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <input type="text" id="newRaceName" required placeholder="Nome Tracciato (es. Colosseo Sprint)" class="bg-steel border border-iron px-3 py-2 text-xs text-sand outline-none" />
+            <input type="text" id="newRaceZone" required placeholder="Zona e Orario (es. ORE 23:00 • CENTRO)" class="bg-steel border border-iron px-3 py-2 text-xs text-sand outline-none" />
+            <input type="text" id="newRaceClass" required placeholder="Classe (es. SUPER & SPORTIVE)" class="bg-steel border border-iron px-3 py-2 text-xs text-sand outline-none" />
+            <input type="text" id="newRaceFee" required placeholder="Quota (es. 2.500€)" class="bg-steel border border-iron px-3 py-2 text-xs text-sand outline-none" />
+            <input type="text" id="newRacePrize" required placeholder="Montepremi (es. 25.000€)" class="bg-steel border border-iron px-3 py-2 text-xs text-sand outline-none" />
+            <input type="number" id="newRaceMaxSlots" required min="2" max="50" placeholder="Max Posti (es. 10)" class="bg-steel border border-iron px-3 py-2 text-xs text-sand outline-none" />
+            <select id="newRaceAlert" class="bg-steel border border-iron px-3 py-2 text-xs text-sand outline-none">
+              <option value="Allerta Polizia: Bassa">Allerta Polizia: Bassa</option>
+              <option value="Allerta Polizia: Media">Allerta Polizia: Media</option>
+              <option value="Allerta Polizia: Alta">Allerta Polizia: Alta</option>
+              <option value="Allerta Polizia: Critica">Allerta Polizia: Critica</option>
+            </select>
+            <input type="text" id="newRaceDesc" required placeholder="Descrizione breve percorso..." class="sm:col-span-2 bg-steel border border-iron px-3 py-2 text-xs text-sand outline-none" />
+            <button type="submit" class="sm:col-span-2 lg:col-span-3 bg-tricoloreGreen hover:bg-emerald-700 text-white font-condensed font-bold uppercase py-2 text-xs tracking-wider cursor-pointer">
+              + Aggiungi Nuova Gara al Calendario
+            </button>
+          </form>
+
+          <!-- Lista Gare Esistenti Modificabili -->
+          <div id="adminRacesList" class="space-y-3 max-h-[280px] overflow-y-auto pr-1">
+            <!-- Popolato da JS -->
+          </div>
+        </div>
+
+        <!-- Sezione B: Gestione Galleria Foto -->
+        <div>
+          <h3 class="font-condensed text-2xl font-bold uppercase text-blood border-b border-iron pb-2 mb-4">2. Aggiungi / Elimina Foto nella Galleria</h3>
+          <form id="adminAddPhotoForm" class="bg-asphalt border border-iron p-4 mb-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input type="url" id="newPhotoUrl" required placeholder="Link Immagine (https://... .jpg / .png)" class="sm:col-span-2 bg-steel border border-iron px-3 py-2 text-xs text-sand outline-none" />
+            <input type="text" id="newPhotoTitle" required placeholder="Titolo / Gara (es. Raduno EUR)" class="bg-steel border border-iron px-3 py-2 text-xs text-sand outline-none" />
+            <button type="submit" class="sm:col-span-3 bg-blood hover:bg-red-700 text-white font-condensed font-bold uppercase py-2 text-xs tracking-wider cursor-pointer">
+              + Pubblica Foto nella Galleria
+            </button>
+          </form>
+
+          <div id="adminPhotosList" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-h-[200px] overflow-y-auto">
+            <!-- Popolato da JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCANNER RADIO POLIZIA IN BASSO -->
   <div class="fixed bottom-0 left-0 right-0 z-40 bg-[#0b0c0d] border-t border-iron h-9 flex items-center overflow-hidden">
     <div class="bg-blood text-white font-mono text-[10px] font-bold px-3 h-full flex items-center gap-1.5 shrink-0 uppercase tracking-wider">
       <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
@@ -742,13 +721,16 @@
     </div>
   </div>
 
-  <!-- SCRIPT NAVIGAZIONE TAB + FIREBASE + WEBHOOK DISCORD -->
+  <!-- SCRIPT COMPLETO: DISCORD AUTH + FIREBASE FIRESTORE + ADMIN + WEBHOOK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+    // CONFIGURAZIONI PRINCIPALI
+    const DISCORD_CLIENT_ID = "1541078187952308255";
     const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1579908544172523562/w15TzvpVd2on6oLZXVjnmia8cB5wMqI-tcMH3DIgqhhnQ7MstjMtHWN2Wa3ao9J3v5Av";
+    const ADMIN_PASSWORD = "mexicano2026"; // Password pannello Ctrl + Shift + A
 
     const firebaseConfig = {
       apiKey: "AIzaSyDT4dfD6zCPHCxHXuiUZfhk23Lc6Otjz-0",
@@ -764,13 +746,215 @@
 
     let db = null;
     let auth = null;
-    let currentUser = null;
-    let latestPassCode = "";
+    let firebaseUser = null;
+    let discordUser = JSON.parse(localStorage.getItem("mexicano_discord_user") || "null");
+    let isAdminUnlocked = false;
 
-    let localPilots = JSON.parse(localStorage.getItem("mexicano_pilots") || "[]");
-    let localEntries = JSON.parse(localStorage.getItem("mexicano_entries") || "[]");
+    // Gare iniziali di default (se il database gare è ancora vuoto)
+    const DEFAULT_RACES = [
+      {
+        id: "default-1",
+        name: "Circuito EUR - Obelisco",
+        zoneTime: "ORE 23:30 • EUR",
+        carClass: "SUPER & SPORTIVE // 3 GIRI",
+        alertLevel: "Allerta Polizia: Alta",
+        fee: "2.500€",
+        prize: "25.000€",
+        maxSlots: 12,
+        description: "Viali larghi ad altissima velocità tra il Palazzo della Civiltà Italiana e il Laghetto dell'EUR. Staccate violente alle rotatorie."
+      },
+      {
+        id: "default-2",
+        name: "Tangenziale Est Notturna",
+        zoneTime: "ORE 00:45 • TANGENZIALE",
+        carClass: "TUNER & JDM // SPRINT",
+        alertLevel: "Allerta Polizia: Media",
+        fee: "1.500€",
+        prize: "15.000€",
+        maxSlots: 10,
+        description: "Corsa lanciata sull'anello sopraelevato con traffico civile imprevedibile, svincoli stretti e gallerie."
+      },
+      {
+        id: "default-3",
+        name: "Tornanti di Monte Mario",
+        zoneTime: "ORE 01:30 • ROMA NORD",
+        carClass: "TOUGE & DRIFT // DISCESA",
+        alertLevel: "Allerta Polizia: Bassa",
+        fee: "1.000€",
+        prize: "10.000€",
+        maxSlots: 8,
+        description: "Tornanti ciechi immersi nel buio sopra Roma. Qui vince chi controlla il sovrasterzo senza toccare i guardrail."
+      },
+      {
+        id: "default-4",
+        name: "Zona Industriale Tiburtina",
+        zoneTime: "ORE 02:30 • TIBURTINA",
+        carClass: "MUSCLE & LIBERA // CLANDESTINA",
+        alertLevel: "Allerta Polizia: Critica",
+        fee: "3.000€",
+        prize: "30.000€",
+        maxSlots: 10,
+        description: "Capannoni abbandonati, curve a gomito tra i container e scommesse alte a bordo pista."
+      }
+    ];
 
-    // Funzione cambio TAB
+    let allRaces = [...DEFAULT_RACES];
+    let allPilots = [];
+    let allEntries = [];
+    let allPhotos = [];
+
+    // ==========================================
+    // GESTIONE ACCESSO DISCORD OAUTH2
+    // ==========================================
+    async function handleDiscordOAuthCallback() {
+      const hash = window.location.hash;
+      if (hash && hash.includes("access_token=")) {
+        const params = new URLSearchParams(hash.substring(1));
+        const accessToken = params.get("access_token");
+        if (accessToken) {
+          try {
+            const res = await fetch("https://discord.com/api/users/@me", {
+              headers: { Authorization: `Bearer ${accessToken}` }
+            });
+            if (res.ok) {
+              const userData = await res.json();
+              const tag = userData.discriminator && userData.discriminator !== "0"
+                ? `${userData.username}#${userData.discriminator}`
+                : `@${userData.username}`;
+              discordUser = {
+                id: userData.id,
+                username: userData.username,
+                tag: tag,
+                avatar: userData.avatar
+                  ? `https://cdn.discordapp.com/avatars/${userData.id}/${userData.avatar}.png`
+                  : null
+              };
+              localStorage.setItem("mexicano_discord_user", JSON.stringify(discordUser));
+              window.history.replaceState({}, document.title, window.location.pathname + window.location.search);
+            }
+          } catch (e) {
+            console.error("Errore recupero utente Discord:", e);
+          }
+        }
+      }
+      updateDiscordUI();
+    }
+
+    window.loginWithDiscord = function() {
+      const redirectUri = encodeURIComponent(window.location.origin + window.location.pathname);
+      const oauthUrl = `https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${redirectUri}&response_type=token&scope=identify`;
+      window.location.href = oauthUrl;
+    };
+
+    window.logoutDiscord = function() {
+      discordUser = null;
+      localStorage.removeItem("mexicano_discord_user");
+      updateDiscordUI();
+    };
+
+    function updateDiscordUI() {
+      const headerArea = document.getElementById("discordHeaderArea");
+      const gateBanner = document.getElementById("discordGateBanner");
+      const formsContainer = document.getElementById("unlockedFormsContainer");
+
+      if (discordUser) {
+        headerArea.innerHTML = `
+          <div class="flex items-center gap-2 bg-steel border border-[#5865F2]/60 px-3 py-1.5">
+            ${discordUser.avatar ? `<img src="${discordUser.avatar}" class="w-6 h-6 rounded-full" alt="Avatar">` : `<span class="w-2.5 h-2.5 rounded-full bg-[#5865F2]"></span>`}
+            <div class="text-left">
+              <div class="font-mono text-[11px] font-bold text-sand leading-none">${escapeHtml(discordUser.tag)}</div>
+              <div class="font-mono text-[9px] text-[#8ea1e1] mt-0.5">ID: ${escapeHtml(discordUser.id)}</div>
+            </div>
+          </div>
+        `;
+        if (gateBanner) gateBanner.classList.add("hidden");
+        if (formsContainer) formsContainer.classList.remove("hidden");
+
+        const raceDiscordInput = document.getElementById("raceDiscordTag");
+        const regDiscordInput = document.getElementById("regPilotDiscord");
+        const footerDiscordUser = document.getElementById("footerDiscordUser");
+
+        if (raceDiscordInput) raceDiscordInput.value = `${discordUser.tag} (${discordUser.id})`;
+        if (regDiscordInput) regDiscordInput.value = `${discordUser.tag} (${discordUser.id})`;
+        if (footerDiscordUser) footerDiscordUser.textContent = discordUser.tag;
+      } else {
+        headerArea.innerHTML = `
+          <button type="button" onclick="loginWithDiscord()" class="bg-[#5865F2] hover:bg-[#4752C4] text-white font-condensed font-bold text-xs tracking-wider uppercase px-3.5 py-2 transition flex items-center gap-2 cursor-pointer shadow-md">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+            <span>Accedi con Discord</span>
+          </button>
+        `;
+        if (gateBanner) gateBanner.classList.remove("hidden");
+        if (formsContainer) formsContainer.classList.add("hidden");
+      }
+
+      checkPilotRegistrationLimit();
+    }
+
+    function checkPilotRegistrationLimit() {
+      const regForm = document.getElementById("pilotRegisterForm");
+      const alreadyBox = document.getElementById("alreadyRegisteredBox");
+      const detailsEl = document.getElementById("existingPilotDetails");
+
+      if (!discordUser || !regForm || !alreadyBox) return;
+
+      const existingPilot = allPilots.find(p => p.discordId === discordUser.id);
+      if (existingPilot) {
+        regForm.classList.add("hidden");
+        alreadyBox.classList.remove("hidden");
+        detailsEl.innerHTML = `
+          <div><strong>PILOTA:</strong> ${escapeHtml(existingPilot.name)}</div>
+          <div><strong>DISCORD:</strong> ${escapeHtml(existingPilot.discordTag)}</div>
+          <div><strong>AUTO:</strong> ${escapeHtml(existingPilot.car)}</div>
+        `;
+      } else {
+        regForm.classList.remove("hidden");
+        alreadyBox.classList.add("hidden");
+      }
+    }
+
+    // ==========================================
+    // SCORCIATOIA ADMIN: CTRL + SHIFT + A
+    // ==========================================
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
+        e.preventDefault();
+        openAdminModal();
+      }
+      if (e.key === "Escape") {
+        closeAdminModal();
+      }
+    });
+
+    window.openAdminModal = function() {
+      document.getElementById("adminModal").classList.remove("hidden");
+      if (isAdminUnlocked) {
+        document.getElementById("adminAuthStep").classList.add("hidden");
+        document.getElementById("adminControlsStep").classList.remove("hidden");
+        renderAdminLists();
+      }
+    };
+
+    window.closeAdminModal = function() {
+      document.getElementById("adminModal").classList.add("hidden");
+    };
+
+    window.verifyAdminPassword = function() {
+      const input = document.getElementById("adminPasswordInput").value;
+      if (input === ADMIN_PASSWORD) {
+        isAdminUnlocked = true;
+        document.getElementById("adminAuthError").classList.add("hidden");
+        document.getElementById("adminAuthStep").classList.add("hidden");
+        document.getElementById("adminControlsStep").classList.remove("hidden");
+        renderAdminLists();
+      } else {
+        document.getElementById("adminAuthError").classList.remove("hidden");
+      }
+    };
+
+    // ==========================================
+    // NAVIGAZIONE TAB
+    // ==========================================
     window.switchTab = function(tabName, preselectRace = null, preselectPlate = false) {
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.tab === tabName);
@@ -790,12 +974,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    window.copyPassCode = function() {
-      if (!latestPassCode) return;
-      navigator.clipboard.writeText(latestPassCode);
-      alert("Codice Pass copiato: " + latestPassCode);
-    };
-
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -812,46 +990,142 @@
       text.textContent = label;
     }
 
-    function renderAllData(pilots, entries) {
-      // Aggiorna contatori
+    // ==========================================
+    // RENDERING DINAMICO DI TUTTE LE SEZIONI
+    // ==========================================
+    function renderAll() {
+      renderRaces();
+      renderPhotos();
+      renderPilotsAndEntries();
+      checkPilotRegistrationLimit();
+      if (isAdminUnlocked) renderAdminLists();
+    }
+
+    function renderRaces() {
+      const container = document.getElementById("racesGridContainer");
+      const raceSelect = document.getElementById("raceSelect");
+      const racesTabCount = document.getElementById("racesTabCount");
+
+      if (racesTabCount) racesTabCount.textContent = allRaces.length;
+
+      if (container) {
+        if (allRaces.length === 0) {
+          container.innerHTML = `<div class="col-span-2 grunge-panel p-8 text-center font-mono text-xs text-ash">Nessuna gara attiva al momento.</div>`;
+        } else {
+          container.innerHTML = allRaces.map(race => {
+            const bookedCount = allEntries.filter(e => e.race === race.name).length;
+            const maxSlots = Number(race.maxSlots) || 10;
+            const isFull = bookedCount >= maxSlots;
+
+            return `
+              <div class="grunge-panel p-6 flex flex-col justify-between border-t-2 ${isFull ? 'border-t-ash opacity-80' : 'border-t-blood'}">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="bg-blood/20 text-blood border border-blood/40 font-mono text-[11px] font-bold px-2.5 py-0.5 uppercase">${escapeHtml(race.alertLevel)}</span>
+                    <span class="font-mono text-xs text-ash">${escapeHtml(race.zoneTime)}</span>
+                  </div>
+                  <h3 class="font-display text-3xl text-sand tracking-wide mb-1">${escapeHtml(race.name)}</h3>
+                  <p class="font-mono text-xs text-blood mb-3">${escapeHtml(race.carClass)}</p>
+                  <p class="text-sm text-ash leading-relaxed mb-5">${escapeHtml(race.description)}</p>
+                </div>
+                <div>
+                  <div class="grid grid-cols-3 gap-2 bg-asphalt border border-iron p-3 mb-4 text-center font-mono">
+                    <div>
+                      <div class="text-[10px] text-ash">QUOTA</div>
+                      <div class="text-sm text-sand font-bold">${escapeHtml(race.fee)}</div>
+                    </div>
+                    <div class="border-x border-iron">
+                      <div class="text-[10px] text-ash">MONTEPREMI</div>
+                      <div class="text-sm text-emerald-400 font-bold">${escapeHtml(race.prize)}</div>
+                    </div>
+                    <div>
+                      <div class="text-[10px] text-ash">POSTI</div>
+                      <div class="text-sm ${isFull ? 'text-blood' : 'text-sand'} font-bold">${bookedCount} / ${maxSlots}</div>
+                    </div>
+                  </div>
+                  ${isFull
+                    ? `<button disabled class="w-full bg-iron text-ash font-condensed font-bold uppercase tracking-wider py-2.5 text-sm cursor-not-allowed">POSTI ESAURITI (GRIGLIA PIENA)</button>`
+                    : `<button onclick="switchTab('iscrizione', '${escapeHtml(race.name)}')" class="w-full bg-steel hover:bg-blood border border-iron hover:border-blood text-sand hover:text-white font-condensed font-bold uppercase tracking-wider py-2.5 text-sm transition cursor-pointer">Iscriviti a questa gara &rarr;</button>`
+                  }
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      // Aggiorna select nel form iscrizione
+      if (raceSelect) {
+        const previousVal = raceSelect.value;
+        raceSelect.innerHTML = allRaces.map(race => {
+          const bookedCount = allEntries.filter(e => e.race === race.name).length;
+          const maxSlots = Number(race.maxSlots) || 10;
+          const isFull = bookedCount >= maxSlots;
+          return `<option value="${escapeHtml(race.name)}" ${isFull ? 'disabled' : ''}>
+            ${escapeHtml(race.name)} (${bookedCount}/${maxSlots} posti) ${isFull ? '[PIENA]' : ''}
+          </option>`;
+        }).join("");
+        if (previousVal && allRaces.some(r => r.name === previousVal)) {
+          raceSelect.value = previousVal;
+        }
+      }
+    }
+
+    function renderPhotos() {
+      const container = document.getElementById("photosGridContainer");
+      const badge = document.getElementById("photosTabCount");
+      if (badge) badge.textContent = allPhotos.length;
+
+      if (!container) return;
+      if (allPhotos.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full grunge-panel p-10 text-center border border-dashed border-iron">
+            <div class="font-display text-2xl text-sand mb-1">NESSUNA FOTO ANCORA PUBBLICATA</div>
+            <p class="font-mono text-xs text-ash">Gli scatti ufficiali delle corse clandestine di Roma verranno caricati qui dall'organizzazione.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = allPhotos.map(photo => `
+        <div class="grunge-panel overflow-hidden group">
+          <div class="aspect-video bg-asphalt overflow-hidden relative">
+            <img src="${escapeHtml(photo.url)}" alt="${escapeHtml(photo.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/600x400/181a1c/e5e0d8?text=Foto+Gara+Roma'" />
+          </div>
+          <div class="p-4 flex items-center justify-between border-t border-iron">
+            <span class="font-condensed font-bold text-base uppercase text-sand">${escapeHtml(photo.title)}</span>
+            <span class="font-mono text-[10px] text-blood uppercase">ROMA ARCHIVE</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderPilotsAndEntries() {
       const pilotiCountEl = document.getElementById("pilotiTabCount");
-      if (pilotiCountEl) pilotiCountEl.textContent = pilots.length;
+      if (pilotiCountEl) pilotiCountEl.textContent = allPilots.length;
 
       const totalPilotsLabel = document.getElementById("totalPilotsLabel");
-      if (totalPilotsLabel) totalPilotsLabel.textContent = `${pilots.length} PILOTI`;
+      if (totalPilotsLabel) totalPilotsLabel.textContent = `${allPilots.length} PILOTI`;
 
       const totalEntriesLabel = document.getElementById("totalEntriesLabel");
-      if (totalEntriesLabel) totalEntriesLabel.textContent = `${entries.length} PRENOTAZIONI`;
+      if (totalEntriesLabel) totalEntriesLabel.textContent = `${allEntries.length} PRENOTAZIONI`;
 
       const liveEntriesBadge = document.getElementById("liveEntriesBadge");
-      if (liveEntriesBadge) liveEntriesBadge.textContent = `${entries.length} ISCRITTI`;
-
-      // Aggiorna slot per singola gara
-      const raceLimits = {
-        "Circuito EUR - Obelisco": 12,
-        "Tangenziale Est Notturna": 10,
-        "Tornanti di Monte Mario": 8,
-        "Zona Industriale Tiburtina": 10
-      };
-      Object.keys(raceLimits).forEach(raceName => {
-        const count = entries.filter(e => e.race === raceName).length;
-        const slotEl = document.getElementById("slots-" + raceName);
-        if (slotEl) slotEl.textContent = `${count} / ${raceLimits[raceName]}`;
-      });
+      if (liveEntriesBadge) liveEntriesBadge.textContent = `${allEntries.length} ISCRITTI`;
 
       // Live Feed nella Panoramica
       const liveFeedList = document.getElementById("liveFeedList");
       if (liveFeedList) {
-        if (entries.length === 0) {
+        if (allEntries.length === 0) {
           liveFeedList.innerHTML = `<div class="text-xs font-mono text-ash py-6 text-center border border-dashed border-iron">Nessun pilota ancora iscritto alle gare di stasera.</div>`;
         } else {
-          liveFeedList.innerHTML = entries.slice(0, 6).map(item => `
+          liveFeedList.innerHTML = allEntries.slice(0, 6).map(item => `
             <div class="bg-steel/70 border border-iron px-3 py-2 flex items-center justify-between gap-2">
               <div>
                 <div class="font-condensed font-bold text-sm text-sand uppercase">${escapeHtml(item.pilotName)}</div>
                 <div class="font-mono text-[10px] text-ash">${escapeHtml(item.race)} &bull; ${escapeHtml(item.vehicle)}</div>
               </div>
-              <span class="font-mono text-[10px] bg-blood/20 text-blood border border-blood/40 px-2 py-0.5 shrink-0">${escapeHtml(item.passCode || "PASS")}</span>
+              <span class="font-mono text-[10px] text-[#8ea1e1] shrink-0">${escapeHtml(item.discordTag)}</span>
             </div>
           `).join("");
         }
@@ -860,17 +1134,16 @@
       // Tabella Piloti Registrati
       const pilotsTableBody = document.getElementById("pilotsTableBody");
       if (pilotsTableBody) {
-        if (pilots.length === 0) {
-          pilotsTableBody.innerHTML = `<tr><td colspan="6" class="py-8 text-center font-mono text-xs text-ash">Nessun pilota registrato nello schedario. Vai su "Iscrizione &amp; Targhe" per aggiungerti.</td></tr>`;
+        if (allPilots.length === 0) {
+          pilotsTableBody.innerHTML = `<tr><td colspan="5" class="py-8 text-center font-mono text-xs text-ash">Nessun pilota registrato nello schedario.</td></tr>`;
         } else {
-          pilotsTableBody.innerHTML = pilots.map((p, idx) => `
+          pilotsTableBody.innerHTML = allPilots.map((p, idx) => `
             <tr class="hover:bg-steel/40 transition">
               <td class="py-3 px-4 font-mono text-xs text-blood font-bold">#${idx + 1}</td>
               <td class="py-3 px-4 font-condensed font-bold text-base text-sand uppercase">${escapeHtml(p.name)}</td>
-              <td class="py-3 px-4 font-mono text-xs text-ash">${escapeHtml(p.discord)}</td>
+              <td class="py-3 px-4 font-mono text-xs text-[#8ea1e1]">${escapeHtml(p.discordTag)}</td>
               <td class="py-3 px-4 font-mono text-xs text-sand">${escapeHtml(p.car)}</td>
-              <td class="py-3 px-4 text-xs text-ash">${escapeHtml(p.crew || "Solitario")}</td>
-              <td class="py-3 px-4 text-right"><span class="font-mono text-[10px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 px-2 py-0.5 uppercase">Attivo</span></td>
+              <td class="py-3 px-4 text-right"><span class="font-mono text-[10px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 px-2 py-0.5 uppercase">Verificato</span></td>
             </tr>
           `).join("");
         }
@@ -879,13 +1152,13 @@
       // Tabella Iscrizioni alle Gare
       const entriesTableBody = document.getElementById("entriesTableBody");
       if (entriesTableBody) {
-        if (entries.length === 0) {
+        if (allEntries.length === 0) {
           entriesTableBody.innerHTML = `<tr><td colspan="6" class="py-8 text-center font-mono text-xs text-ash">Nessuna iscrizione alle gare ancora registrata.</td></tr>`;
         } else {
-          entriesTableBody.innerHTML = entries.map(e => `
+          entriesTableBody.innerHTML = allEntries.map(e => `
             <tr class="hover:bg-steel/40 transition">
-              <td class="py-3 px-4 font-mono text-xs text-blood font-bold">${escapeHtml(e.passCode || "RM-PASS")}</td>
-              <td class="py-3 px-4 font-condensed font-bold text-base text-sand uppercase">${escapeHtml(e.pilotName)} <span class="block font-mono text-[10px] text-ash font-normal">${escapeHtml(e.discordTag)}</span></td>
+              <td class="py-3 px-4 font-condensed font-bold text-base text-sand uppercase">${escapeHtml(e.pilotName)}</td>
+              <td class="py-3 px-4 font-mono text-xs text-[#8ea1e1]">${escapeHtml(e.discordTag)}</td>
               <td class="py-3 px-4 font-mono text-xs text-sand">${escapeHtml(e.race)}</td>
               <td class="py-3 px-4 font-mono text-xs text-ash">${escapeHtml(e.vehicle)}</td>
               <td class="py-3 px-4 font-mono text-xs text-amber-400">${escapeHtml(e.plateOption)}</td>
@@ -896,7 +1169,127 @@
       }
     }
 
-    // Invio al Webhook Discord
+    // ==========================================
+    // FUNZIONI PANNELLO ADMIN (GARE E FOTO)
+    // ==========================================
+    function renderAdminLists() {
+      const adminRacesList = document.getElementById("adminRacesList");
+      if (adminRacesList) {
+        adminRacesList.innerHTML = allRaces.map(r => `
+          <div class="bg-asphalt border border-iron p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1 flex-1">
+              <div class="font-condensed font-bold text-base text-sand uppercase">${escapeHtml(r.name)}</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
+                <input type="text" id="edit-time-${r.id}" value="${escapeHtml(r.zoneTime)}" class="bg-steel border border-iron px-2 py-1 text-sand" title="Orario/Zona" />
+                <input type="text" id="edit-fee-${r.id}" value="${escapeHtml(r.fee)}" class="bg-steel border border-iron px-2 py-1 text-sand" title="Quota" />
+                <input type="text" id="edit-prize-${r.id}" value="${escapeHtml(r.prize)}" class="bg-steel border border-iron px-2 py-1 text-emerald-400" title="Montepremi" />
+                <input type="number" id="edit-slots-${r.id}" value="${Number(r.maxSlots) || 10}" class="bg-steel border border-iron px-2 py-1 text-sand" title="Max Posti" />
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="saveRaceEdits('${r.id}')" class="bg-emerald-700 hover:bg-emerald-600 text-white font-mono text-[11px] px-3 py-1.5 uppercase cursor-pointer">Salva</button>
+              <button type="button" onclick="deleteRaceItem('${r.id}')" class="bg-blood hover:bg-red-700 text-white font-mono text-[11px] px-3 py-1.5 uppercase cursor-pointer">Elimina</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const adminPhotosList = document.getElementById("adminPhotosList");
+      if (adminPhotosList) {
+        adminPhotosList.innerHTML = allPhotos.map(p => `
+          <div class="bg-asphalt border border-iron p-2 flex flex-col justify-between">
+            <img src="${escapeHtml(p.url)}" class="w-full h-20 object-cover mb-2" />
+            <div class="font-mono text-[10px] text-sand truncate mb-1">${escapeHtml(p.title)}</div>
+            <button type="button" onclick="deletePhotoItem('${p.id}')" class="w-full bg-blood hover:bg-red-700 text-white font-mono text-[10px] py-1 uppercase cursor-pointer">Elimina</button>
+          </div>
+        `).join("");
+      }
+    }
+
+    window.saveRaceEdits = async function(raceId) {
+      const zoneTime = document.getElementById(`edit-time-${raceId}`).value.trim();
+      const fee = document.getElementById(`edit-fee-${raceId}`).value.trim();
+      const prize = document.getElementById(`edit-prize-${raceId}`).value.trim();
+      const maxSlots = Number(document.getElementById(`edit-slots-${raceId}`).value) || 10;
+
+      if (db && firebaseUser && !raceId.startsWith("default-")) {
+        await updateDoc(doc(db, "artifacts", appId, "public", "data", "races", raceId), {
+          zoneTime, fee, prize, maxSlots
+        });
+      } else {
+        const idx = allRaces.findIndex(r => r.id === raceId);
+        if (idx !== -1) {
+          allRaces[idx] = { ...allRaces[idx], zoneTime, fee, prize, maxSlots };
+          renderAll();
+        }
+      }
+      alert("Gara aggiornata!");
+    };
+
+    window.deleteRaceItem = async function(raceId) {
+      if (!confirm("Eliminare questa gara dal calendario?")) return;
+      if (db && firebaseUser && !raceId.startsWith("default-")) {
+        await deleteDoc(doc(db, "artifacts", appId, "public", "data", "races", raceId));
+      } else {
+        allRaces = allRaces.filter(r => r.id !== raceId);
+        renderAll();
+      }
+    };
+
+    window.deletePhotoItem = async function(photoId) {
+      if (db && firebaseUser) {
+        await deleteDoc(doc(db, "artifacts", appId, "public", "data", "photos", photoId));
+      } else {
+        allPhotos = allPhotos.filter(p => p.id !== photoId);
+        renderAll();
+      }
+    };
+
+    // Aggiungi Nuova Gara (Admin)
+    document.getElementById("adminAddRaceForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const newRace = {
+        name: document.getElementById("newRaceName").value.trim(),
+        zoneTime: document.getElementById("newRaceZone").value.trim(),
+        carClass: document.getElementById("newRaceClass").value.trim(),
+        fee: document.getElementById("newRaceFee").value.trim(),
+        prize: document.getElementById("newRacePrize").value.trim(),
+        maxSlots: Number(document.getElementById("newRaceMaxSlots").value) || 10,
+        alertLevel: document.getElementById("newRaceAlert").value,
+        description: document.getElementById("newRaceDesc").value.trim(),
+        createdAtMs: Date.now()
+      };
+
+      if (db && firebaseUser) {
+        await addDoc(collection(db, "artifacts", appId, "public", "data", "races"), newRace);
+      } else {
+        allRaces.push({ id: "local-" + Date.now(), ...newRace });
+        renderAll();
+      }
+      e.target.reset();
+    });
+
+    // Aggiungi Nuova Foto (Admin)
+    document.getElementById("adminAddPhotoForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const photoData = {
+        url: document.getElementById("newPhotoUrl").value.trim(),
+        title: document.getElementById("newPhotoTitle").value.trim(),
+        createdAtMs: Date.now()
+      };
+
+      if (db && firebaseUser) {
+        await addDoc(collection(db, "artifacts", appId, "public", "data", "photos"), photoData);
+      } else {
+        allPhotos.unshift({ id: "photo-" + Date.now(), ...photoData });
+        renderAll();
+      }
+      e.target.reset();
+    });
+
+    // ==========================================
+    // INVIO AL WEBHOOK DISCORD (SENZA PASS)
+    // ==========================================
     async function sendToDiscordWebhook(entryData) {
       const payload = {
         username: "MEXICANO ORGANIZZAZIONE // ROMA",
@@ -906,8 +1299,7 @@
             color: 12653087,
             fields: [
               { name: "Pilota (IC)", value: entryData.pilotName, inline: true },
-              { name: "Discord", value: entryData.discordTag, inline: true },
-              { name: "Codice Pass", value: `\`${entryData.passCode}\``, inline: true },
+              { name: "Discord Verificato", value: `${entryData.discordTag} (<@${entryData.discordId}>)`, inline: true },
               { name: "Gara Selezionata", value: entryData.race, inline: false },
               { name: "Veicolo", value: entryData.vehicle, inline: true },
               { name: "Targa (Regola 4)", value: entryData.plateOption, inline: true },
@@ -930,9 +1322,123 @@
       }
     }
 
-    // Inizializzazione Firebase
-    async function initFirebase() {
-      renderAllData(localPilots, localEntries);
+    // ==========================================
+    // SUBMIT ISCRIZIONE GARA (CONTROLLO POSTI MAX)
+    // ==========================================
+    document.getElementById("raceSignupForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!discordUser) {
+        alert("Devi prima accedere con Discord!");
+        return;
+      }
+
+      const selectedRaceName = document.getElementById("raceSelect").value;
+      const raceObj = allRaces.find(r => r.name === selectedRaceName);
+      const currentBooked = allEntries.filter(en => en.race === selectedRaceName).length;
+      const maxSlots = raceObj ? (Number(raceObj.maxSlots) || 10) : 10;
+
+      if (currentBooked >= maxSlots) {
+        alert("I posti per questa gara sono ormai esauriti!");
+        return;
+      }
+
+      // Evita doppia iscrizione dello stesso utente Discord alla stessa gara
+      const alreadyInRace = allEntries.some(en => en.race === selectedRaceName && en.discordId === discordUser.id);
+      if (alreadyInRace) {
+        alert("Sei già iscritto a questa gara con il tuo account Discord!");
+        return;
+      }
+
+      const btn = document.getElementById("raceSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "TRASMISSIONE IN CORSO...";
+
+      const entryData = {
+        pilotName: document.getElementById("racePilotName").value.trim(),
+        discordId: discordUser.id,
+        discordTag: discordUser.tag,
+        race: selectedRaceName,
+        vehicle: document.getElementById("raceVehicle").value.trim(),
+        plateOption: document.getElementById("racePlateOption").value,
+        createdAtMs: Date.now()
+      };
+
+      await sendToDiscordWebhook(entryData);
+
+      if (db && firebaseUser) {
+        await addDoc(collection(db, "artifacts", appId, "public", "data", "race_entries"), {
+          ...entryData,
+          uid: firebaseUser.uid,
+          createdAt: serverTimestamp()
+        });
+      } else {
+        allEntries.unshift(entryData);
+        renderAll();
+      }
+
+      document.getElementById("raceSuccessSummary").textContent =
+        `PILOTA: ${entryData.pilotName} (${entryData.discordTag}) | GARA: ${entryData.race} | MEZZO: ${entryData.vehicle}`;
+      document.getElementById("raceSuccessBox").classList.remove("hidden");
+
+      document.getElementById("racePilotName").value = "";
+      document.getElementById("raceVehicle").value = "";
+      document.getElementById("checkHelmet").checked = false;
+      document.getElementById("checkRules").checked = false;
+
+      btn.disabled = false;
+      btn.textContent = "Conferma Iscrizione & Invia a Discord";
+    });
+
+    // ==========================================
+    // SUBMIT REGISTRAZIONE PROFILO PILOTA (MAX 1 VOLTA)
+    // ==========================================
+    document.getElementById("pilotRegisterForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!discordUser) {
+        alert("Devi prima accedere con Discord!");
+        return;
+      }
+
+      if (allPilots.some(p => p.discordId === discordUser.id)) {
+        alert("Hai già registrato il tuo profilo pilota con questo account Discord!");
+        checkPilotRegistrationLimit();
+        return;
+      }
+
+      const btn = document.getElementById("pilotSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "SALVATAGGIO...";
+
+      const pilotData = {
+        name: document.getElementById("regPilotName").value.trim(),
+        discordId: discordUser.id,
+        discordTag: discordUser.tag,
+        car: document.getElementById("regPilotCar").value.trim(),
+        createdAtMs: Date.now()
+      };
+
+      if (db && firebaseUser) {
+        await addDoc(collection(db, "artifacts", appId, "public", "data", "pilots"), {
+          ...pilotData,
+          uid: firebaseUser.uid,
+          createdAt: serverTimestamp()
+        });
+      } else {
+        allPilots.unshift(pilotData);
+        renderAll();
+      }
+
+      btn.disabled = false;
+      btn.textContent = "Salva Profilo Pilota (1 Volta)";
+    });
+
+    // ==========================================
+    // AVVIO FIREBASE & LISTENER REALTIME
+    // ==========================================
+    async function initApp() {
+      await handleDiscordOAuthCallback();
+      renderAll();
+
       try {
         const app = initializeApp(firebaseConfig);
         auth = getAuth(app);
@@ -942,134 +1448,60 @@
 
         onAuthStateChanged(auth, (user) => {
           if (user) {
-            currentUser = user;
+            firebaseUser = user;
             setDbStatus(true, "DATABASE LIVE CONNESSO");
             startRealtimeListeners();
           }
         });
       } catch (error) {
-        console.error("Errore inizializzazione Firebase:", error);
+        console.error("Errore Firebase:", error);
         setDbStatus(false, "MODALITÀ LOCALE");
       }
     }
 
     function startRealtimeListeners() {
-      if (!db || !currentUser) return;
+      if (!db || !firebaseUser) return;
 
-      const pilotsRef = collection(db, "artifacts", appId, "public", "data", "pilots");
-      const entriesRef = collection(db, "artifacts", appId, "public", "data", "race_entries");
-
-      onSnapshot(pilotsRef, (snapshot) => {
-        const list = [];
-        snapshot.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
-        list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-        localPilots = list;
-        renderAllData(localPilots, localEntries);
-      }, (err) => {
-        console.warn("Errore lettura piloti Firestore:", err);
+      // 1. Gare
+      onSnapshot(collection(db, "artifacts", appId, "public", "data", "races"), (snap) => {
+        if (!snap.empty) {
+          const list = [];
+          snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+          list.sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
+          allRaces = list;
+        }
+        renderAll();
       });
 
-      onSnapshot(entriesRef, (snapshot) => {
+      // 2. Piloti
+      onSnapshot(collection(db, "artifacts", appId, "public", "data", "pilots"), (snap) => {
         const list = [];
-        snapshot.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
         list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-        localEntries = list;
-        renderAllData(localPilots, localEntries);
-      }, (err) => {
-        console.warn("Errore lettura iscrizioni Firestore:", err);
+        allPilots = list;
+        renderAll();
+      });
+
+      // 3. Iscrizioni alle gare
+      onSnapshot(collection(db, "artifacts", appId, "public", "data", "race_entries"), (snap) => {
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        allEntries = list;
+        renderAll();
+      });
+
+      // 4. Galleria Foto
+      onSnapshot(collection(db, "artifacts", appId, "public", "data", "photos"), (snap) => {
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        allPhotos = list;
+        renderAll();
       });
     }
 
-    // Submit Iscrizione Gara
-    document.getElementById("raceSignupForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("raceSubmitBtn");
-      btn.disabled = true;
-      btn.textContent = "TRASMISSIONE IN CORSO...";
-
-      const passCode = "RM-" + Math.floor(1000 + Math.random() * 9000);
-      latestPassCode = passCode;
-
-      const entryData = {
-        pilotName: document.getElementById("racePilotName").value.trim(),
-        discordTag: document.getElementById("raceDiscordTag").value.trim(),
-        race: document.getElementById("raceSelect").value,
-        vehicle: document.getElementById("raceVehicle").value.trim(),
-        plateOption: document.getElementById("racePlateOption").value,
-        passCode: passCode,
-        createdAtMs: Date.now()
-      };
-
-      // 1. Invia al Webhook Discord
-      await sendToDiscordWebhook(entryData);
-
-      // 2. Salva su Firebase Firestore (pubblico)
-      if (db && currentUser) {
-        try {
-          const entriesRef = collection(db, "artifacts", appId, "public", "data", "race_entries");
-          await addDoc(entriesRef, {
-            ...entryData,
-            uid: currentUser.uid,
-            createdAt: serverTimestamp()
-          });
-        } catch (err) {
-          console.error("Errore salvataggio iscrizione su Firestore:", err);
-        }
-      } else {
-        localEntries.unshift(entryData);
-        localStorage.setItem("mexicano_entries", JSON.stringify(localEntries));
-        renderAllData(localPilots, localEntries);
-      }
-
-      document.getElementById("passCodeDisplay").textContent = passCode;
-      document.getElementById("passSummaryText").textContent =
-        `PILOTA: ${entryData.pilotName} | GARA: ${entryData.race} | MEZZO: ${entryData.vehicle} | ${entryData.plateOption}`;
-      document.getElementById("generatedPassBox").classList.remove("hidden");
-
-      e.target.reset();
-      btn.disabled = false;
-      btn.textContent = "Conferma Iscrizione & Invia a Discord";
-    });
-
-    // Submit Registrazione Profilo Pilota al Sito
-    document.getElementById("pilotRegisterForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("pilotSubmitBtn");
-      btn.disabled = true;
-      btn.textContent = "SALVATAGGIO...";
-
-      const pilotData = {
-        name: document.getElementById("regPilotName").value.trim(),
-        discord: document.getElementById("regPilotDiscord").value.trim(),
-        car: document.getElementById("regPilotCar").value.trim(),
-        crew: document.getElementById("regPilotCrew").value.trim() || "Solitario",
-        createdAtMs: Date.now()
-      };
-
-      if (db && currentUser) {
-        try {
-          const pilotsRef = collection(db, "artifacts", appId, "public", "data", "pilots");
-          await addDoc(pilotsRef, {
-            ...pilotData,
-            uid: currentUser.uid,
-            createdAt: serverTimestamp()
-          });
-        } catch (err) {
-          console.error("Errore salvataggio pilota su Firestore:", err);
-        }
-      } else {
-        localPilots.unshift(pilotData);
-        localStorage.setItem("mexicano_pilots", JSON.stringify(localPilots));
-        renderAllData(localPilots, localEntries);
-      }
-
-      document.getElementById("pilotRegSuccess").classList.remove("hidden");
-      e.target.reset();
-      btn.disabled = false;
-      btn.textContent = "Salva Profilo nello Schedario Pubblico";
-    });
-
-    initFirebase();
+    initApp();
   </script>
 </body>
 </html>
