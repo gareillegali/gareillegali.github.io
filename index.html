@@ -308,7 +308,7 @@
     </section>
 
     <!-- ==========================================
-         TAB 2: GARE & TRACCIATI (DINAMICO DA DB)
+         TAB 2: GARE & TRACCIATI (100% DA FIRESTORE)
          ========================================== -->
     <section id="tab-gare" class="tab-panel">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-iron pb-4 mb-6 gap-2">
@@ -317,12 +317,14 @@
           <h2 class="font-display text-4xl sm:text-5xl text-sand tracking-wide">GARE &amp; TRACCIATI ATTIVI</h2>
         </div>
         <div class="font-mono text-xs text-ash bg-steel border border-iron px-3 py-1.5">
-          Iscrizioni a numero chiuso &bull; Aggiornate in tempo reale
+          Iscrizioni a numero chiuso &bull; Sincronizzate con Database
         </div>
       </div>
 
       <div id="racesGridContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Le gare vengono renderizzate dinamicamente qui -->
+        <div class="col-span-2 grunge-panel p-8 text-center font-mono text-xs text-ash">
+          Caricamento tracciati dal database...
+        </div>
       </div>
     </section>
 
@@ -340,9 +342,7 @@
         </div>
       </div>
 
-      <div id="photosGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Le foto aggiunte dagli admin compaiono qui -->
-      </div>
+      <div id="photosGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
     <!-- ==========================================
@@ -533,9 +533,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block font-mono text-xs text-ash uppercase mb-1.5">Seleziona Gara *</label>
-                <select id="raceSelect" required class="w-full bg-asphalt border border-iron focus:border-blood px-3.5 py-2.5 text-sm text-sand outline-none">
-                  <!-- Popolato dinamicamente dalle gare attive -->
-                </select>
+                <select id="raceSelect" required class="w-full bg-asphalt border border-iron focus:border-blood px-3.5 py-2.5 text-sm text-sand outline-none"></select>
               </div>
               <div>
                 <label class="block font-mono text-xs text-ash uppercase mb-1.5">Veicolo / Modello FiveM *</label>
@@ -567,7 +565,6 @@
             </button>
           </form>
 
-          <!-- Conferma Invio (Senza Codice Pass) -->
           <div id="raceSuccessBox" class="hidden mt-6 bg-asphalt border-2 border-emerald-600/70 p-4">
             <div class="font-mono text-xs text-emerald-400 font-bold uppercase mb-1">&check; Iscrizione Confermata &amp; Inviata alla Centrale Discord</div>
             <p id="raceSuccessSummary" class="text-xs font-mono text-ash leading-relaxed"></p>
@@ -583,7 +580,6 @@
               <p class="text-sm text-ash mt-1">Puoi registrare il tuo profilo pilota una sola volta per account Discord.</p>
             </div>
 
-            <!-- Avviso se l'utente ha già registrato il suo profilo -->
             <div id="alreadyRegisteredBox" class="hidden bg-asphalt border border-emerald-600/60 p-5">
               <div class="font-mono text-xs text-emerald-400 font-bold uppercase mb-2">&check; Profilo Pilota Gi&agrave; Registrato</div>
               <p class="text-xs text-ash leading-relaxed mb-3">
@@ -592,7 +588,6 @@
               <div id="existingPilotDetails" class="bg-steel border border-iron p-3 font-mono text-xs text-sand space-y-1"></div>
             </div>
 
-            <!-- Form Registrazione Pilota (Senza Crew/Quartiere) -->
             <form id="pilotRegisterForm" class="space-y-4">
               <div>
                 <label class="block font-mono text-xs text-ash uppercase mb-1.5">Nome / Nickname Pilota (IC) *</label>
@@ -656,7 +651,7 @@
       <div id="adminControlsStep" class="hidden space-y-8">
         <!-- Sezione A: Gestione Gare (Aggiungi / Modifica / Elimina) -->
         <div>
-          <h3 class="font-condensed text-2xl font-bold uppercase text-blood border-b border-iron pb-2 mb-4">1. Gestione Gare (Crea / Modifica Prezzi, Orari, Posti)</h3>
+          <h3 class="font-condensed text-2xl font-bold uppercase text-blood border-b border-iron pb-2 mb-4">1. Gestione Gare (Salvate su Firebase)</h3>
 
           <!-- Form Aggiungi Nuova Gara -->
           <form id="adminAddRaceForm" class="bg-asphalt border border-iron p-4 mb-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -674,14 +669,12 @@
             </select>
             <input type="text" id="newRaceDesc" required placeholder="Descrizione breve percorso..." class="sm:col-span-2 bg-steel border border-iron px-3 py-2 text-xs text-sand outline-none" />
             <button type="submit" class="sm:col-span-2 lg:col-span-3 bg-tricoloreGreen hover:bg-emerald-700 text-white font-condensed font-bold uppercase py-2 text-xs tracking-wider cursor-pointer">
-              + Aggiungi Nuova Gara al Calendario
+              + Aggiungi Nuova Gara al Database
             </button>
           </form>
 
           <!-- Lista Gare Esistenti Modificabili -->
-          <div id="adminRacesList" class="space-y-3 max-h-[280px] overflow-y-auto pr-1">
-            <!-- Popolato da JS -->
-          </div>
+          <div id="adminRacesList" class="space-y-3 max-h-[280px] overflow-y-auto pr-1"></div>
         </div>
 
         <!-- Sezione B: Gestione Galleria Foto -->
@@ -695,9 +688,7 @@
             </button>
           </form>
 
-          <div id="adminPhotosList" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-h-[200px] overflow-y-auto">
-            <!-- Popolato da JS -->
-          </div>
+          <div id="adminPhotosList" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-h-[200px] overflow-y-auto"></div>
         </div>
       </div>
     </div>
@@ -721,16 +712,15 @@
     </div>
   </div>
 
-  <!-- SCRIPT COMPLETO: DISCORD AUTH + FIREBASE FIRESTORE + ADMIN + WEBHOOK -->
+  <!-- SCRIPT COMPLETO: DISCORD AUTH + FIREBASE FIRESTORE PERSISTENTE + ADMIN + WEBHOOK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, getDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // CONFIGURAZIONI PRINCIPALI
     const DISCORD_CLIENT_ID = "1541078187952308255";
     const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1579908544172523562/w15TzvpVd2on6oLZXVjnmia8cB5wMqI-tcMH3DIgqhhnQ7MstjMtHWN2Wa3ao9J3v5Av";
-    const ADMIN_PASSWORD = "mexicano2026"; // Password pannello Ctrl + Shift + A
+    const ADMIN_PASSWORD = "mexicano2026";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDT4dfD6zCPHCxHXuiUZfhk23Lc6Otjz-0",
@@ -750,10 +740,8 @@
     let discordUser = JSON.parse(localStorage.getItem("mexicano_discord_user") || "null");
     let isAdminUnlocked = false;
 
-    // Gare iniziali di default (se il database gare è ancora vuoto)
-    const DEFAULT_RACES = [
+    const INITIAL_SEED_RACES = [
       {
-        id: "default-1",
         name: "Circuito EUR - Obelisco",
         zoneTime: "ORE 23:30 • EUR",
         carClass: "SUPER & SPORTIVE // 3 GIRI",
@@ -761,10 +749,10 @@
         fee: "2.500€",
         prize: "25.000€",
         maxSlots: 12,
-        description: "Viali larghi ad altissima velocità tra il Palazzo della Civiltà Italiana e il Laghetto dell'EUR. Staccate violente alle rotatorie."
+        description: "Viali larghi ad altissima velocità tra il Palazzo della Civiltà Italiana e il Laghetto dell'EUR. Staccate violente alle rotatorie.",
+        createdAtMs: 1001
       },
       {
-        id: "default-2",
         name: "Tangenziale Est Notturna",
         zoneTime: "ORE 00:45 • TANGENZIALE",
         carClass: "TUNER & JDM // SPRINT",
@@ -772,10 +760,10 @@
         fee: "1.500€",
         prize: "15.000€",
         maxSlots: 10,
-        description: "Corsa lanciata sull'anello sopraelevato con traffico civile imprevedibile, svincoli stretti e gallerie."
+        description: "Corsa lanciata sull'anello sopraelevato con traffico civile imprevedibile, svincoli stretti e gallerie.",
+        createdAtMs: 1002
       },
       {
-        id: "default-3",
         name: "Tornanti di Monte Mario",
         zoneTime: "ORE 01:30 • ROMA NORD",
         carClass: "TOUGE & DRIFT // DISCESA",
@@ -783,10 +771,10 @@
         fee: "1.000€",
         prize: "10.000€",
         maxSlots: 8,
-        description: "Tornanti ciechi immersi nel buio sopra Roma. Qui vince chi controlla il sovrasterzo senza toccare i guardrail."
+        description: "Tornanti ciechi immersi nel buio sopra Roma. Qui vince chi controlla il sovrasterzo senza toccare i guardrail.",
+        createdAtMs: 1003
       },
       {
-        id: "default-4",
         name: "Zona Industriale Tiburtina",
         zoneTime: "ORE 02:30 • TIBURTINA",
         carClass: "MUSCLE & LIBERA // CLANDESTINA",
@@ -794,11 +782,12 @@
         fee: "3.000€",
         prize: "30.000€",
         maxSlots: 10,
-        description: "Capannoni abbandonati, curve a gomito tra i container e scommesse alte a bordo pista."
+        description: "Capannoni abbandonati, curve a gomito tra i container e scommesse alte a bordo pista.",
+        createdAtMs: 1004
       }
     ];
 
-    let allRaces = [...DEFAULT_RACES];
+    let allRaces = [];
     let allPilots = [];
     let allEntries = [];
     let allPhotos = [];
@@ -1010,7 +999,7 @@
 
       if (container) {
         if (allRaces.length === 0) {
-          container.innerHTML = `<div class="col-span-2 grunge-panel p-8 text-center font-mono text-xs text-ash">Nessuna gara attiva al momento.</div>`;
+          container.innerHTML = `<div class="col-span-2 grunge-panel p-10 text-center font-mono text-xs text-ash border border-dashed border-iron">Nessuna gara attiva al momento nel database.</div>`;
         } else {
           container.innerHTML = allRaces.map(race => {
             const bookedCount = allEntries.filter(e => e.race === race.name).length;
@@ -1054,19 +1043,22 @@
         }
       }
 
-      // Aggiorna select nel form iscrizione
       if (raceSelect) {
         const previousVal = raceSelect.value;
-        raceSelect.innerHTML = allRaces.map(race => {
-          const bookedCount = allEntries.filter(e => e.race === race.name).length;
-          const maxSlots = Number(race.maxSlots) || 10;
-          const isFull = bookedCount >= maxSlots;
-          return `<option value="${escapeHtml(race.name)}" ${isFull ? 'disabled' : ''}>
-            ${escapeHtml(race.name)} (${bookedCount}/${maxSlots} posti) ${isFull ? '[PIENA]' : ''}
-          </option>`;
-        }).join("");
-        if (previousVal && allRaces.some(r => r.name === previousVal)) {
-          raceSelect.value = previousVal;
+        if (allRaces.length === 0) {
+          raceSelect.innerHTML = `<option value="" disabled selected>Nessuna gara disponibile</option>`;
+        } else {
+          raceSelect.innerHTML = allRaces.map(race => {
+            const bookedCount = allEntries.filter(e => e.race === race.name).length;
+            const maxSlots = Number(race.maxSlots) || 10;
+            const isFull = bookedCount >= maxSlots;
+            return `<option value="${escapeHtml(race.name)}" ${isFull ? 'disabled' : ''}>
+              ${escapeHtml(race.name)} (${bookedCount}/${maxSlots} posti) ${isFull ? '[PIENA]' : ''}
+            </option>`;
+          }).join("");
+          if (previousVal && allRaces.some(r => r.name === previousVal)) {
+            raceSelect.value = previousVal;
+          }
         }
       }
     }
@@ -1113,7 +1105,6 @@
       const liveEntriesBadge = document.getElementById("liveEntriesBadge");
       if (liveEntriesBadge) liveEntriesBadge.textContent = `${allEntries.length} ISCRITTI`;
 
-      // Live Feed nella Panoramica
       const liveFeedList = document.getElementById("liveFeedList");
       if (liveFeedList) {
         if (allEntries.length === 0) {
@@ -1131,7 +1122,6 @@
         }
       }
 
-      // Tabella Piloti Registrati
       const pilotsTableBody = document.getElementById("pilotsTableBody");
       if (pilotsTableBody) {
         if (allPilots.length === 0) {
@@ -1149,7 +1139,6 @@
         }
       }
 
-      // Tabella Iscrizioni alle Gare
       const entriesTableBody = document.getElementById("entriesTableBody");
       if (entriesTableBody) {
         if (allEntries.length === 0) {
@@ -1170,28 +1159,32 @@
     }
 
     // ==========================================
-    // FUNZIONI PANNELLO ADMIN (GARE E FOTO)
+    // FUNZIONI PANNELLO ADMIN (GARE E FOTO SU FIREBASE)
     // ==========================================
     function renderAdminLists() {
       const adminRacesList = document.getElementById("adminRacesList");
       if (adminRacesList) {
-        adminRacesList.innerHTML = allRaces.map(r => `
-          <div class="bg-asphalt border border-iron p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-1 flex-1">
-              <div class="font-condensed font-bold text-base text-sand uppercase">${escapeHtml(r.name)}</div>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
-                <input type="text" id="edit-time-${r.id}" value="${escapeHtml(r.zoneTime)}" class="bg-steel border border-iron px-2 py-1 text-sand" title="Orario/Zona" />
-                <input type="text" id="edit-fee-${r.id}" value="${escapeHtml(r.fee)}" class="bg-steel border border-iron px-2 py-1 text-sand" title="Quota" />
-                <input type="text" id="edit-prize-${r.id}" value="${escapeHtml(r.prize)}" class="bg-steel border border-iron px-2 py-1 text-emerald-400" title="Montepremi" />
-                <input type="number" id="edit-slots-${r.id}" value="${Number(r.maxSlots) || 10}" class="bg-steel border border-iron px-2 py-1 text-sand" title="Max Posti" />
+        if (allRaces.length === 0) {
+          adminRacesList.innerHTML = `<div class="text-xs font-mono text-ash py-4 text-center border border-dashed border-iron">Nessuna gara presente nel database. Aggiungine una qui sopra.</div>`;
+        } else {
+          adminRacesList.innerHTML = allRaces.map(r => `
+            <div class="bg-asphalt border border-iron p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1 flex-1">
+                <div class="font-condensed font-bold text-base text-sand uppercase">${escapeHtml(r.name)}</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
+                  <input type="text" id="edit-time-${r.id}" value="${escapeHtml(r.zoneTime)}" class="bg-steel border border-iron px-2 py-1 text-sand" title="Orario/Zona" />
+                  <input type="text" id="edit-fee-${r.id}" value="${escapeHtml(r.fee)}" class="bg-steel border border-iron px-2 py-1 text-sand" title="Quota" />
+                  <input type="text" id="edit-prize-${r.id}" value="${escapeHtml(r.prize)}" class="bg-steel border border-iron px-2 py-1 text-emerald-400" title="Montepremi" />
+                  <input type="number" id="edit-slots-${r.id}" value="${Number(r.maxSlots) || 10}" class="bg-steel border border-iron px-2 py-1 text-sand" title="Max Posti" />
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="saveRaceEdits('${r.id}')" class="bg-emerald-700 hover:bg-emerald-600 text-white font-mono text-[11px] px-3 py-1.5 uppercase cursor-pointer">Salva</button>
+                <button type="button" onclick="deleteRaceItem('${r.id}')" class="bg-blood hover:bg-red-700 text-white font-mono text-[11px] px-3 py-1.5 uppercase cursor-pointer">Elimina</button>
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="saveRaceEdits('${r.id}')" class="bg-emerald-700 hover:bg-emerald-600 text-white font-mono text-[11px] px-3 py-1.5 uppercase cursor-pointer">Salva</button>
-              <button type="button" onclick="deleteRaceItem('${r.id}')" class="bg-blood hover:bg-red-700 text-white font-mono text-[11px] px-3 py-1.5 uppercase cursor-pointer">Elimina</button>
-            </div>
-          </div>
-        `).join("");
+          `).join("");
+        }
       }
 
       const adminPhotosList = document.getElementById("adminPhotosList");
@@ -1207,47 +1200,42 @@
     }
 
     window.saveRaceEdits = async function(raceId) {
+      if (!db || !firebaseUser) {
+        alert("Database non connesso. Riprova tra un istante.");
+        return;
+      }
       const zoneTime = document.getElementById(`edit-time-${raceId}`).value.trim();
       const fee = document.getElementById(`edit-fee-${raceId}`).value.trim();
       const prize = document.getElementById(`edit-prize-${raceId}`).value.trim();
       const maxSlots = Number(document.getElementById(`edit-slots-${raceId}`).value) || 10;
 
-      if (db && firebaseUser && !raceId.startsWith("default-")) {
-        await updateDoc(doc(db, "artifacts", appId, "public", "data", "races", raceId), {
-          zoneTime, fee, prize, maxSlots
-        });
-      } else {
-        const idx = allRaces.findIndex(r => r.id === raceId);
-        if (idx !== -1) {
-          allRaces[idx] = { ...allRaces[idx], zoneTime, fee, prize, maxSlots };
-          renderAll();
-        }
-      }
-      alert("Gara aggiornata!");
+      await updateDoc(doc(db, "artifacts", appId, "public", "data", "races", raceId), {
+        zoneTime, fee, prize, maxSlots
+      });
+      alert("Modifiche salvate su Firebase!");
     };
 
     window.deleteRaceItem = async function(raceId) {
-      if (!confirm("Eliminare questa gara dal calendario?")) return;
-      if (db && firebaseUser && !raceId.startsWith("default-")) {
-        await deleteDoc(doc(db, "artifacts", appId, "public", "data", "races", raceId));
-      } else {
-        allRaces = allRaces.filter(r => r.id !== raceId);
-        renderAll();
+      if (!confirm("Eliminare definitivamente questa gara dal database?")) return;
+      if (!db || !firebaseUser) {
+        alert("Database non connesso.");
+        return;
       }
+      await deleteDoc(doc(db, "artifacts", appId, "public", "data", "races", raceId));
     };
 
     window.deletePhotoItem = async function(photoId) {
-      if (db && firebaseUser) {
-        await deleteDoc(doc(db, "artifacts", appId, "public", "data", "photos", photoId));
-      } else {
-        allPhotos = allPhotos.filter(p => p.id !== photoId);
-        renderAll();
-      }
+      if (!db || !firebaseUser) return;
+      await deleteDoc(doc(db, "artifacts", appId, "public", "data", "photos", photoId));
     };
 
     // Aggiungi Nuova Gara (Admin)
     document.getElementById("adminAddRaceForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!db || !firebaseUser) {
+        alert("Database non connesso.");
+        return;
+      }
       const newRace = {
         name: document.getElementById("newRaceName").value.trim(),
         zoneTime: document.getElementById("newRaceZone").value.trim(),
@@ -1260,35 +1248,29 @@
         createdAtMs: Date.now()
       };
 
-      if (db && firebaseUser) {
-        await addDoc(collection(db, "artifacts", appId, "public", "data", "races"), newRace);
-      } else {
-        allRaces.push({ id: "local-" + Date.now(), ...newRace });
-        renderAll();
-      }
+      await addDoc(collection(db, "artifacts", appId, "public", "data", "races"), newRace);
       e.target.reset();
     });
 
     // Aggiungi Nuova Foto (Admin)
     document.getElementById("adminAddPhotoForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!db || !firebaseUser) {
+        alert("Database non connesso.");
+        return;
+      }
       const photoData = {
         url: document.getElementById("newPhotoUrl").value.trim(),
         title: document.getElementById("newPhotoTitle").value.trim(),
         createdAtMs: Date.now()
       };
 
-      if (db && firebaseUser) {
-        await addDoc(collection(db, "artifacts", appId, "public", "data", "photos"), photoData);
-      } else {
-        allPhotos.unshift({ id: "photo-" + Date.now(), ...photoData });
-        renderAll();
-      }
+      await addDoc(collection(db, "artifacts", appId, "public", "data", "photos"), photoData);
       e.target.reset();
     });
 
     // ==========================================
-    // INVIO AL WEBHOOK DISCORD (SENZA PASS)
+    // INVIO AL WEBHOOK DISCORD
     // ==========================================
     async function sendToDiscordWebhook(entryData) {
       const payload = {
@@ -1333,6 +1315,11 @@
       }
 
       const selectedRaceName = document.getElementById("raceSelect").value;
+      if (!selectedRaceName) {
+        alert("Seleziona una gara valida!");
+        return;
+      }
+
       const raceObj = allRaces.find(r => r.name === selectedRaceName);
       const currentBooked = allEntries.filter(en => en.race === selectedRaceName).length;
       const maxSlots = raceObj ? (Number(raceObj.maxSlots) || 10) : 10;
@@ -1342,7 +1329,6 @@
         return;
       }
 
-      // Evita doppia iscrizione dello stesso utente Discord alla stessa gara
       const alreadyInRace = allEntries.some(en => en.race === selectedRaceName && en.discordId === discordUser.id);
       if (alreadyInRace) {
         alert("Sei già iscritto a questa gara con il tuo account Discord!");
@@ -1371,9 +1357,6 @@
           uid: firebaseUser.uid,
           createdAt: serverTimestamp()
         });
-      } else {
-        allEntries.unshift(entryData);
-        renderAll();
       }
 
       document.getElementById("raceSuccessSummary").textContent =
@@ -1423,9 +1406,6 @@
           uid: firebaseUser.uid,
           createdAt: serverTimestamp()
         });
-      } else {
-        allPilots.unshift(pilotData);
-        renderAll();
       }
 
       btn.disabled = false;
@@ -1433,11 +1413,27 @@
     });
 
     // ==========================================
+    // INIZIALIZZAZIONE UNA TANTUM DELLE GARE SU FIRESTORE
+    // ==========================================
+    async function seedInitialRacesOnce() {
+      if (!db || !firebaseUser) return;
+      const metaRef = doc(db, "artifacts", appId, "public", "data", "system_meta", "races_init");
+      const metaSnap = await getDoc(metaRef);
+
+      if (!metaSnap.exists()) {
+        await setDoc(metaRef, { seeded: true, createdAt: serverTimestamp() });
+        const racesCol = collection(db, "artifacts", appId, "public", "data", "races");
+        for (const r of INITIAL_SEED_RACES) {
+          await addDoc(racesCol, r);
+        }
+      }
+    }
+
+    // ==========================================
     // AVVIO FIREBASE & LISTENER REALTIME
     // ==========================================
     async function initApp() {
       await handleDiscordOAuthCallback();
-      renderAll();
 
       try {
         const app = initializeApp(firebaseConfig);
@@ -1446,30 +1442,29 @@
 
         await signInAnonymously(auth);
 
-        onAuthStateChanged(auth, (user) => {
+        onAuthStateChanged(auth, async (user) => {
           if (user) {
             firebaseUser = user;
             setDbStatus(true, "DATABASE LIVE CONNESSO");
+            await seedInitialRacesOnce();
             startRealtimeListeners();
           }
         });
       } catch (error) {
         console.error("Errore Firebase:", error);
-        setDbStatus(false, "MODALITÀ LOCALE");
+        setDbStatus(false, "ERRORE CONNESSIONE DB");
       }
     }
 
     function startRealtimeListeners() {
       if (!db || !firebaseUser) return;
 
-      // 1. Gare
+      // 1. Gare (100% dal database: se le elimini restano eliminate)
       onSnapshot(collection(db, "artifacts", appId, "public", "data", "races"), (snap) => {
-        if (!snap.empty) {
-          const list = [];
-          snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-          list.sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
-          allRaces = list;
-        }
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
+        allRaces = list;
         renderAll();
       });
 
